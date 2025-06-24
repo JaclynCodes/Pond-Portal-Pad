@@ -44,8 +44,8 @@ export default function GrowthStageIndicator({ stage, size = "default" }: Growth
   const Icon = stageData.icon;
 
   return (
-    <Badge className={`${stageData.color} flex items-center space-x-1 ${size === "sm" ? "px-1 py-0.5" : "px-2 py-1"}`}>
-      <Icon className={size === "sm" ? "h-2.5 w-2.5" : "h-3 w-3"} />
+    <Badge className={`bg-gradient-to-r from-slate-800 to-slate-700 text-yellow-300 border border-yellow-400/50 flex items-center space-x-1 ${size === "sm" ? "px-1 py-0.5" : "px-2 py-1"} font-mono`}>
+      <Icon className={`${size === "sm" ? "h-2.5 w-2.5" : "h-3 w-3"} text-purple-400`} />
       <span className={size === "sm" ? "text-xs" : "text-xs"}>{stageData.label}</span>
     </Badge>
   );

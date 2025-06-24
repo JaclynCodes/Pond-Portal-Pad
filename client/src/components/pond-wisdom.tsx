@@ -93,30 +93,30 @@ export default function PondWisdom() {
   }
 
   return (
-    <Card className={`${wisdom.bgColor} ${wisdom.borderColor} border`}>
+    <Card className="bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 border-2 border-yellow-400/70 shadow-2xl hologram cute-cyber">
       <CardContent className="p-4">
         <div className="flex items-start space-x-3">
-          <div className={`p-2 rounded-full ${wisdom.bgColor}`}>
-            <Icon className={`h-4 w-4 ${wisdom.color}`} />
+          <div className="p-2 rounded-full bg-gradient-to-r from-yellow-400/20 to-pink-400/20 border border-yellow-400/50">
+            <Icon className={`h-4 w-4 text-yellow-400 animate-pulse`} />
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-slate-600">
-                Ecosystem Health: {Math.round(ecosystemHealth)}%
+              <span className="text-xs font-medium text-cyan-300 font-mono">
+                &gt; ecosystem.health(): {Math.round(ecosystemHealth)}%
               </span>
               {blessedItems > 0 && (
-                <span className="text-xs bg-white/60 text-slate-600 px-2 py-0.5 rounded">
-                  {blessedItems} blessed
+                <span className="text-xs bg-gradient-to-r from-pink-500/20 to-purple-500/20 text-pink-300 px-2 py-0.5 rounded border border-pink-400/30 font-mono">
+                  [{blessedItems}] blessed
                 </span>
               )}
             </div>
-            <p className={`text-sm ${wisdom.color} italic leading-relaxed`}>
+            <p className="text-sm text-pink-300 italic leading-relaxed font-mono">
               {wisdom.message}
             </p>
             {(unfiledItems > 0 || driftingItems > 0) && (
-              <div className="text-xs text-slate-500 mt-2 space-x-3">
-                {unfiledItems > 0 && <span>{unfiledItems} unfiled</span>}
-                {driftingItems > 0 && <span>{driftingItems} drifting</span>}
+              <div className="text-xs text-yellow-400 mt-2 space-x-3 font-mono">
+                {unfiledItems > 0 && <span>// {unfiledItems} unfiled</span>}
+                {driftingItems > 0 && <span>// {driftingItems} drifting</span>}
               </div>
             )}
           </div>

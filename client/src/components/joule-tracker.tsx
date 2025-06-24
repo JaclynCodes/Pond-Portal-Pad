@@ -61,21 +61,21 @@ export default function JouleTracker() {
   };
 
   return (
-    <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+    <Card className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 border-2 border-cyan-400 hologram cute-cyber">
       <CardHeader className="pb-4">
-        <CardTitle className="text-lg font-semibold text-slate-900 flex items-center">
-          <Zap className="text-amber-500 mr-2 h-5 w-5" />
-          Joule Flow & Well-being
+        <CardTitle className="text-lg font-semibold text-cyan-300 flex items-center font-mono">
+          <Zap className="text-yellow-400 mr-2 h-5 w-5 animate-pulse" />
+          <span className="neon-text text-base">ENERGY.CORE</span>
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Total Joules */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <Leaf className="h-4 w-4 text-emerald-500" />
-            <span className="text-sm font-medium text-slate-700">Personal Joules</span>
+            <Leaf className="h-4 w-4 text-emerald-400" />
+            <span className="text-sm font-medium text-cyan-300 font-mono">&gt; care.energy()</span>
           </div>
-          <span className={`font-bold ${getJouleColor(totalJoules)}`}>
+          <span className={`font-bold font-mono ${getJouleColor(totalJoules)} text-lg`}>
             {totalJoules}j
           </span>
         </div>

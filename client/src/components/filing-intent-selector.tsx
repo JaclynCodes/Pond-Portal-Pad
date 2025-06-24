@@ -73,8 +73,8 @@ export default function FilingIntentSelector({ value, onChange, size = "default"
   if (size === "sm" && selectedIntent) {
     const Icon = selectedIntent.icon;
     return (
-      <Badge className={`${selectedIntent.color} flex items-center space-x-1 px-2 py-1`}>
-        <Icon className="h-3 w-3" />
+      <Badge className="bg-gradient-to-r from-slate-800 to-slate-700 text-cyan-300 border border-cyan-400/50 flex items-center space-x-1 px-2 py-1 font-mono">
+        <Icon className="h-3 w-3 text-pink-400" />
         <span className="text-xs">{selectedIntent.label}</span>
       </Badge>
     );

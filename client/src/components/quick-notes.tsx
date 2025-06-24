@@ -111,14 +111,14 @@ export default function QuickNotes({ searchQuery }: QuickNotesProps) {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 rounded-xl shadow-2xl border-2 border-cyan-500/50 p-6 hologram cute-cyber">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-slate-900 flex items-center">
-          <StickyNote className="text-primary mr-2 h-5 w-5" />
-          Quick Notes
+        <h3 className="text-lg font-semibold text-pink-300 flex items-center font-mono">
+          <StickyNote className="text-yellow-400 mr-2 h-5 w-5 animate-pulse" />
+          <span className="neon-text text-base">NOTES.SYS</span>
         </h3>
-        <Button variant="link" className="text-sm text-slate-500 hover:text-slate-700 transition-colors p-0">
-          View all
+        <Button variant="link" className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors p-0 font-mono">
+          &gt; view_all()
         </Button>
       </div>
       

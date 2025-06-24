@@ -101,14 +101,14 @@ export default function TaskSection({ searchQuery }: TaskSectionProps) {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 rounded-xl shadow-2xl border-2 border-pink-500/50 p-6 hologram cute-cyber">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-slate-900 flex items-center">
-          <CheckSquare className="text-primary mr-2 h-5 w-5" />
-          Today's Tasks
+        <h3 className="text-lg font-semibold text-cyan-300 flex items-center font-mono">
+          <CheckSquare className="text-pink-400 mr-2 h-5 w-5 animate-pulse" />
+          <span className="neon-text text-base">TASK.QUEUE</span>
         </h3>
-        <span className="text-sm text-slate-500">
-          {pendingTasks.length} pending
+        <span className="text-sm text-yellow-400 font-mono">
+          [{pendingTasks.length}] pending
         </span>
       </div>
       

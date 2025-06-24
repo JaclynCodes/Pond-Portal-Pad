@@ -115,9 +115,11 @@ export default function PondChat() {
       <div className="fixed bottom-6 right-6 z-50">
         <Button
           onClick={() => setIsOpen(true)}
-          className="rounded-full w-14 h-14 shadow-lg bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition-all duration-300 shimmer-pulse-basic"
+          className="rounded-full w-14 h-14 shadow-2xl bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-700 hover:via-purple-700 hover:to-cyan-600 transition-all duration-300 cyber-border cute-cyber relative overflow-hidden"
         >
-          <MessageCircle className="h-6 w-6 text-white" />
+          <div className="absolute inset-0 bg-black/20"></div>
+          <MessageCircle className="h-6 w-6 text-white relative z-10 animate-pulse" />
+          <div className="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full animate-ping"></div>
         </Button>
       </div>
     );
@@ -125,28 +127,29 @@ export default function PondChat() {
 
   return (
     <div className="fixed bottom-6 right-6 z-50 w-80 h-96">
-      <Card className="h-full flex flex-col shadow-xl border-0 bg-gradient-to-br from-white to-blue-50">
-        <CardHeader className="pb-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-t-lg">
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-lg font-semibold flex items-center">
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Pond Dialogue
+      <Card className="h-full flex flex-col shadow-2xl border-2 border-pink-500 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 hologram cute-cyber">
+        <CardHeader className="pb-3 bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 text-white rounded-t-lg relative overflow-hidden">
+          <div className="absolute inset-0 bg-black/20"></div>
+          <div className="flex items-center justify-between relative z-10">
+            <CardTitle className="text-lg font-semibold flex items-center font-mono">
+              <MessageCircle className="mr-2 h-5 w-5 animate-pulse" />
+              <span className="glitch-text" data-text="POND.EXE">POND.EXE</span>
             </CardTitle>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsOpen(false)}
-              className="text-white hover:bg-white/20 h-8 w-8 p-0"
+              className="text-white hover:bg-white/20 h-8 w-8 p-0 border border-white/30"
             >
               ×
             </Button>
           </div>
-          <p className="text-sm text-blue-100">
-            Converse with your digital garden
+          <p className="text-sm text-cyan-200 font-mono relative z-10">
+            &gt; neural_link.established ◯◯◯
           </p>
         </CardHeader>
 
-        <CardContent className="flex-1 flex flex-col p-0">
+        <CardContent className="flex-1 flex flex-col p-0 bg-slate-900/90">
           <ScrollArea className="flex-1 p-4">
             <div className="space-y-4">
               {messages.map((message) => (
@@ -155,10 +158,10 @@ export default function PondChat() {
                   className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg px-3 py-2 ${
+                    className={`max-w-[80%] rounded-lg px-3 py-2 font-mono text-sm border ${
                       message.sender === "user"
-                        ? "bg-blue-500 text-white"
-                        : "bg-slate-100 text-slate-800"
+                        ? "bg-gradient-to-r from-pink-600 to-purple-600 text-white border-pink-400 cyber-border"
+                        : "bg-gradient-to-r from-slate-800 to-slate-700 text-cyan-300 border-cyan-400"
                     }`}
                   >
                     <div className="flex items-start space-x-2">
@@ -186,19 +189,19 @@ export default function PondChat() {
             </div>
           </ScrollArea>
 
-          <form onSubmit={handleSubmit} className="p-4 border-t border-slate-200">
+          <form onSubmit={handleSubmit} className="p-4 border-t border-pink-500/30 bg-slate-900/95">
             <div className="flex space-x-2">
               <Input
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
-                placeholder="Share your thoughts with the pond..."
-                className="flex-1 text-sm"
+                placeholder="> interface.input_thoughts()..."
+                className="flex-1 text-sm bg-slate-800 border-cyan-400 text-cyan-300 font-mono placeholder:text-cyan-500/60"
                 disabled={createMessageMutation.isPending}
               />
               <Button
                 type="submit"
                 disabled={!newMessage.trim() || createMessageMutation.isPending}
-                className="bg-blue-500 hover:bg-blue-600 px-3"
+                className="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 px-3 border border-pink-400"
               >
                 <Send className="h-4 w-4" />
               </Button>

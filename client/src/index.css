@@ -1,30 +1,41 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(210, 13%, 16%);
-  --muted: hsl(210, 40%, 98%);
-  --muted-foreground: hsl(215, 13%, 44%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(210, 13%, 16%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(210, 13%, 16%);
-  --border: hsl(214, 32%, 91%);
-  --input: hsl(214, 32%, 91%);
-  --primary: hsl(217, 91%, 60%);
-  --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(210, 40%, 98%);
-  --secondary-foreground: hsl(222, 84%, 5%);
-  --accent: hsl(210, 40%, 98%);
-  --accent-foreground: hsl(222, 84%, 5%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --ring: hsl(210, 13%, 16%);
-  --radius: 0.5rem;
+  /* Synthwave CRT Theme */
+  --background: hsl(240, 20%, 8%);
+  --foreground: hsl(315, 100%, 85%);
+  --muted: hsl(240, 15%, 12%);
+  --muted-foreground: hsl(315, 60%, 70%);
+  --popover: hsl(240, 25%, 10%);
+  --popover-foreground: hsl(315, 100%, 85%);
+  --card: hsl(240, 20%, 10%);
+  --card-foreground: hsl(315, 100%, 85%);
+  --border: hsl(315, 100%, 30%);
+  --input: hsl(240, 25%, 15%);
+  --primary: hsl(315, 100%, 65%);
+  --primary-foreground: hsl(240, 20%, 8%);
+  --secondary: hsl(180, 100%, 40%);
+  --secondary-foreground: hsl(240, 20%, 8%);
+  --accent: hsl(60, 100%, 50%);
+  --accent-foreground: hsl(240, 20%, 8%);
+  --destructive: hsl(0, 100%, 65%);
+  --destructive-foreground: hsl(240, 20%, 8%);
+  --ring: hsl(315, 100%, 65%);
+  --radius: 0.75rem;
+  
+  /* Synthwave gradients */
+  --neon-pink: #ff006e;
+  --neon-cyan: #00f5ff;
+  --neon-purple: #8338ec;
+  --neon-yellow: #ffbe0b;
+  --dark-bg: #0a0a0f;
+  --grid-color: rgba(255, 0, 110, 0.3);
 }
 
 /* Pond Shimmer Animations */
@@ -69,6 +80,195 @@
 
 .gentle-glow {
   animation: gentle-glow 3s ease-in-out infinite;
+}
+
+/* CRT/Synthwave Effects */
+@keyframes neon-glow {
+  0%, 100% {
+    text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 15px var(--neon-pink);
+  }
+  50% {
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 30px var(--neon-pink);
+  }
+}
+
+@keyframes cyber-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 5px var(--neon-cyan),
+      inset 0 0 5px rgba(0, 245, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px var(--neon-cyan),
+      0 0 30px var(--neon-cyan),
+      inset 0 0 10px rgba(0, 245, 255, 0.2);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+.neon-text {
+  color: var(--neon-pink);
+  animation: neon-glow 2s ease-in-out infinite alternate;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+}
+
+.cyber-border {
+  border: 2px solid var(--neon-cyan);
+  animation: cyber-pulse 3s ease-in-out infinite;
+}
+
+.retro-grid {
+  background-image: 
+    linear-gradient(rgba(255, 0, 110, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 110, 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: grid-move 4s linear infinite;
+}
+
+.crt-screen {
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    ),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 100%);
+  position: relative;
+}
+
+.crt-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  animation: scan-line 2s linear infinite;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.6;
+}
+
+.glitch-text {
+  position: relative;
+  color: var(--neon-pink);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  animation: glitch-1 0.5s infinite;
+  color: var(--neon-cyan);
+  z-index: -1;
+}
+
+.glitch-text::after {
+  animation: glitch-2 0.5s infinite;
+  color: var(--neon-yellow);
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+  0%, 14%, 15%, 49%, 50%, 99%, 100% {
+    transform: translate(0);
+  }
+  15%, 49% {
+    transform: translate(-2px, 1px);
+  }
+}
+
+@keyframes glitch-2 {
+  0%, 20%, 21%, 62%, 63%, 99%, 100% {
+    transform: translate(0);
+  }
+  21%, 62% {
+    transform: translate(2px, -1px);
+  }
+}
+
+/* Cyberpunk cute elements */
+.cute-cyber {
+  position: relative;
+  overflow: hidden;
+}
+
+.cute-cyber::after {
+  content: '◯◯◯';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--neon-cyan);
+  font-size: 8px;
+  opacity: 0.6;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.hologram {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 0, 110, 0.1) 0%,
+    rgba(0, 245, 255, 0.1) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 0, 110, 0.3);
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--dark-bg);
+  color: var(--foreground);
 }
 
 .dark {

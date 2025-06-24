@@ -15,14 +15,25 @@ export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <div className="bg-slate-50 font-inter text-slate-800 min-h-screen">
+    <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-pink-100 crt-screen retro-grid relative">
+      {/* Scan line effect */}
+      <div className="scan-line"></div>
+      
       <Navigation searchQuery={searchQuery} onSearchChange={setSearchQuery} />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         {/* Dashboard Header */}
-        <div className="mb-8 animate-fade-in">
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">Welcome to your Pondspace</h2>
-          <p className="text-slate-600">Your digital garden where thoughts grow with care.</p>
+        <div className="mb-8 animate-fade-in text-center">
+          <h2 className="text-4xl font-bold neon-text mb-4" data-text="◊ PONDSPACE.EXE ◊">
+            ◊ PONDSPACE.EXE ◊
+          </h2>
+          <p className="text-cyan-300 font-mono text-lg tracking-wider">
+            &gt; digital_garden.initialize() 
+            <span className="animate-pulse text-yellow-400 ml-2">█</span>
+          </p>
+          <div className="text-xs text-pink-400 mt-2 font-mono">
+            // Your care-based ecosystem where fragments bloom with neon dreams
+          </div>
         </div>
 
         {/* Quick Actions */}
