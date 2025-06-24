@@ -284,19 +284,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (message.sender === "user") {
         setTimeout(async () => {
           try {
+            console.log("Generating Jewel response for:", message.content);
             const response = jewel.generateResponse(message.content);
+            console.log("Jewel response:", response);
+            
             await storage.createMessage({
               content: response.content,
               sender: "pond",
               timestamp: new Date().toISOString(),
-              messageType: response.messageType,
+              messageType: response.messageType || "chat",
               context: "jewel_response",
               jouleValue: 1
             });
+            console.log("Pond response saved successfully");
           } catch (error) {
             console.error("Failed to generate pond response:", error);
+            console.error("Error details:", error.stack);
+            // Fallback response
+            await storage.createMessage({
+              content: "The pond reflects your words with gentle understanding. I'm here to help tend your digital garden.",
+              sender: "pond",
+              timestamp: new Date().toISOString(),
+              messageType: "chat",
+              context: "fallback_response",
+              jouleValue: 1
+            });
           }
-        }, 1000 + Math.random() * 2000);
+        }, 1500);
       }
       
       res.json(message);
