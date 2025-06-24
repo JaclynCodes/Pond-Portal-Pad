@@ -271,6 +271,146 @@ body {
   color: var(--foreground);
 }
 
+/* 90s Retro Monitor Styles */
+.retro-monitor-container {
+  width: 90vw;
+  max-width: 800px;
+  height: 80vh;
+  max-height: 600px;
+  padding: 40px;
+  background: 
+    radial-gradient(ellipse at center, #2a2a2a 0%, #1a1a1a 70%, #0a0a0a 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    );
+  border-radius: 25px;
+  box-shadow: 
+    inset 0 0 50px rgba(0, 0, 0, 0.8),
+    0 0 100px rgba(0, 255, 0, 0.3),
+    0 0 200px rgba(0, 255, 0, 0.1);
+  position: relative;
+}
+
+.retro-monitor-container::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border: 3px solid rgba(0, 255, 0, 0.4);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.retro-monitor-container::after {
+  content: '◉ POWER';
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  color: #00ff00;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.retro-monitor {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: 
+    linear-gradient(
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 20, 0, 0.9) 50%,
+      rgba(0, 0, 0, 0.95) 100%
+    );
+  border: none !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.retro-header {
+  background: 
+    linear-gradient(180deg, #003300 0%, #001100 100%) !important;
+  border-bottom: 2px solid #00ff00 !important;
+}
+
+.retro-glow {
+  text-shadow: 
+    0 0 5px #00ff00,
+    0 0 10px #00ff00,
+    0 0 15px #00ff00;
+  animation: retro-glow-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes retro-glow-pulse {
+  0% {
+    text-shadow: 
+      0 0 5px #00ff00,
+      0 0 10px #00ff00,
+      0 0 15px #00ff00;
+  }
+  100% {
+    text-shadow: 
+      0 0 10px #00ff00,
+      0 0 20px #00ff00,
+      0 0 30px #00ff00,
+      0 0 40px #00ff00;
+  }
+}
+
+.terminal-bg {
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 0, 0.02) 0px,
+      rgba(0, 255, 0, 0.02) 1px,
+      transparent 1px,
+      transparent 2px
+    ) !important;
+}
+
+.retro-message {
+  box-shadow: 
+    inset 0 0 10px rgba(0, 0, 0, 0.5),
+    0 0 5px rgba(0, 255, 0, 0.2);
+  position: relative;
+}
+
+.retro-message::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 1px,
+      rgba(0, 255, 0, 0.05) 1px,
+      rgba(0, 255, 0, 0.05) 2px
+    );
+  pointer-events: none;
+}
+
+.retro-input {
+  background: rgba(0, 0, 0, 0.8) !important;
+  text-shadow: 0 0 2px #00ff00;
+}
+
+.retro-input:focus {
+  box-shadow: 
+    0 0 10px rgba(0, 255, 0, 0.5),
+    inset 0 0 10px rgba(0, 0, 0, 0.8) !important;
+}
+
 .dark {
   --background: hsl(222, 84%, 5%);
   --foreground: hsl(210, 40%, 98%);
