@@ -1,4 +1,4 @@
-import { Sparkles, Sprout, Archive, Heart, Recycle, Star, FileQuestion, Clock } from "lucide-react";
+import { Sprout, Archive, Heart, Sparkles, Eye, Trash2, Star, HelpCircle, FileQuestion, Clock } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 
