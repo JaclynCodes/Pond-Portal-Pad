@@ -1,10 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertFileSchema, insertEventSchema, insertGoalSchema, insertNoteSchema } from "@shared/schema";
+import { insertTaskSchema, insertFileSchema, insertEventSchema, insertGoalSchema, insertNoteSchema, insertMessageSchema } from "@shared/schema";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import { JewelPersonality } from "./jewel/jewel.js";
+
+// Initialize Jewel personality for intelligent pond responses
+const jewel = new JewelPersonality();
 
 // Configure multer for file uploads
 const uploadDir = path.join(process.cwd(), 'uploads');
@@ -273,7 +277,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/messages", async (req, res) => {
     try {
-      const message = await storage.createMessage(req.body);
+      const validatedMessage = insertMessageSchema.parse(req.body);
+      const message = await storage.createMessage(validatedMessage);
+      
+      // If this is a user message, generate an intelligent pond response
+      if (message.sender === "user") {
+        setTimeout(async () => {
+          try {
+            const response = jewel.generateResponse(message.content);
+            await storage.createMessage({
+              content: response.content,
+              sender: "pond",
+              timestamp: new Date().toISOString(),
+              messageType: response.messageType,
+              context: "jewel_response",
+              jouleValue: 1
+            });
+          } catch (error) {
+            console.error("Failed to generate pond response:", error);
+          }
+        }, 1000 + Math.random() * 2000);
+      }
+      
       res.json(message);
     } catch (error) {
       res.status(500).json({ error: "Failed to create message" });

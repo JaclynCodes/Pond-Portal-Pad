@@ -19,80 +19,23 @@ export default function PondChat() {
 
   const { data: messages = [], isLoading } = useQuery<Message[]>({
     queryKey: ["/api/messages"],
-    // Remove automatic polling - only refetch when needed
+    refetchInterval: 3000, // Poll every 3 seconds to catch Jewel's responses
   });
 
   const createMessageMutation = useMutation({
-    mutationFn: async (data: { content: string; sender: string; timestamp: string; messageType?: string }) => {
+    mutationFn: async (data: { content: string; sender: string; timestamp: string; messageType?: string; jouleValue?: number }) => {
       return await apiRequest("POST", "/api/messages", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/messages"] });
       setNewMessage("");
       
-      // Simulate pond response after a short delay
-      setTimeout(() => {
-        generatePondResponse(newMessage);
-      }, 1000 + Math.random() * 2000);
+      // Pond will respond automatically via server-side Jewel system
+      // No need for client-side response generation
     },
   });
 
-  const generatePondResponse = (userMessage: string) => {
-    const lowerMessage = userMessage.toLowerCase();
-    let response;
 
-    // Context-aware responses based on user input
-    if (lowerMessage.includes('task') || lowerMessage.includes('todo') || lowerMessage.includes('work')) {
-      response = {
-        content: "I sense your focus on tasks. Remember to set intentions - are these seeds to plant, or perhaps something to bless when complete?",
-        messageType: "wisdom"
-      };
-    } else if (lowerMessage.includes('help') || lowerMessage.includes('how') || lowerMessage.includes('?')) {
-      response = {
-        content: "The pond flows with guidance. Try creating tasks with filing intents, or explore the growth stages of your work. What would you like to nurture?",
-        messageType: "chat"
-      };
-    } else if (lowerMessage.includes('stress') || lowerMessage.includes('overwhelm') || lowerMessage.includes('busy')) {
-      response = {
-        content: "The waters sense turbulence. Consider archiving what no longer serves, and blessing what brings joy. Balance flows from mindful curation.",
-        messageType: "care-reminder"
-      };
-    } else if (lowerMessage.includes('goal') || lowerMessage.includes('progress') || lowerMessage.includes('achievement')) {
-      response = {
-        content: "Growth moves in cycles - from pre-seed to bloom. Each joule of effort nurtures the ecosystem. What stage are your aspirations in?",
-        messageType: "blessing"
-      };
-    } else if (lowerMessage.includes('file') || lowerMessage.includes('document') || lowerMessage.includes('upload')) {
-      response = {
-        content: "Digital artifacts carry energy. Consider their filing intent - seed for new beginnings, preserve for treasures, or ripple-downstream for sharing.",
-        messageType: "wisdom"
-      };
-    } else {
-      // Gentle, contextual responses for general conversation
-      const contextualResponses = [
-        {
-          content: "Your thoughts ripple through the digital waters. The pond reflects your intentions back to you.",
-          messageType: "chat"
-        },
-        {
-          content: "Each word carries joules of care. How can we tend your digital garden together?",
-          messageType: "blessing"
-        },
-        {
-          content: "The ecosystem grows stronger with mindful interaction. What would you like to nurture today?",
-          messageType: "wisdom"
-        }
-      ];
-      response = contextualResponses[Math.floor(Math.random() * contextualResponses.length)];
-    }
-    
-    createMessageMutation.mutate({
-      content: response.content,
-      sender: "pond",
-      timestamp: new Date().toISOString(),
-      messageType: response.messageType
-    });
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +44,8 @@ export default function PondChat() {
         content: newMessage.trim(),
         sender: "user",
         timestamp: new Date().toISOString(),
-        messageType: "chat"
+        messageType: "chat",
+        jouleValue: 1
       });
     }
   };
