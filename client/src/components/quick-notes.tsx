@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { StickyNote } from "lucide-react";
+import { StickyNote, Sparkles, Heart } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import FilingIntentSelector from "./filing-intent-selector";
+import GrowthStageIndicator from "./growth-stage-indicator";
 import type { Note } from "@shared/schema";
 
 interface QuickNotesProps {
@@ -48,6 +50,16 @@ export default function QuickNotes({ searchQuery }: QuickNotesProps) {
     }
   };
 
+  // Check if note is blessed (high care value)
+  const isBlessedNote = (note: Note) => {
+    return note.filingIntent === 'bless';
+  };
+
+  // Check if note needs care attention
+  const needsCareAttention = (note: Note) => {
+    return note.filingIntent === 'shimmer-unfiled' || note.growthStage === 'drift';
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
@@ -72,6 +84,9 @@ export default function QuickNotes({ searchQuery }: QuickNotesProps) {
         content: newNote.trim(),
         color: 'yellow',
         createdAt: new Date().toISOString(),
+        growthStage: 'pre-seed',
+        filingIntent: 'shimmer-unfiled',
+        jouleValue: 1
       });
     }
   };
@@ -113,15 +128,47 @@ export default function QuickNotes({ searchQuery }: QuickNotesProps) {
         </div>
       ) : (
         <div className="space-y-3">
-          {recentNotes.map((note) => (
-            <div 
-              key={note.id}
-              className={`p-3 rounded-r-lg ${getColorClass(note.color)}`}
-            >
-              <p className="text-sm text-slate-800">{note.content}</p>
-              <p className="text-xs text-slate-500 mt-1">{formatDate(note.createdAt)}</p>
-            </div>
-          ))}
+          {recentNotes.map((note) => {
+            const shimmerClass = isBlessedNote(note) ? "gentle-glow" : 
+                               needsCareAttention(note) ? "shimmer-pulse-basic" : "";
+            
+            return (
+              <div 
+                key={note.id}
+                className={`relative p-3 rounded-r-lg ${getColorClass(note.color)} ${shimmerClass}`}
+              >
+                {isBlessedNote(note) && (
+                  <div className="absolute top-2 right-2 opacity-50">
+                    <Heart className="h-3 w-3 text-rose-400" />
+                  </div>
+                )}
+                
+                <div className="flex items-start justify-between mb-2">
+                  <p className="text-sm text-slate-800 flex-1 pr-4">{note.content}</p>
+                  {needsCareAttention(note) && (
+                    <Sparkles className="h-3 w-3 text-purple-400 mt-0.5 opacity-60" />
+                  )}
+                </div>
+                
+                <div className="flex items-center justify-between text-xs text-slate-500">
+                  <span>{formatDate(note.createdAt)}</span>
+                  <div className="flex items-center space-x-1">
+                    <GrowthStageIndicator stage={note.growthStage || "pre-seed"} size="sm" />
+                    <FilingIntentSelector 
+                      value={note.filingIntent || "shimmer-unfiled"} 
+                      onChange={() => {}} 
+                      size="sm" 
+                    />
+                    {note.jouleValue && note.jouleValue > 1 && (
+                      <span className="bg-amber-100 text-amber-700 px-1 rounded">
+                        j{note.jouleValue}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
       

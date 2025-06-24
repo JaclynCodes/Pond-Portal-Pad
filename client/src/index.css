@@ -27,6 +27,50 @@
   --radius: 0.5rem;
 }
 
+/* Pond Shimmer Animations */
+@keyframes shimmer-pulse-basic {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+    transform: scale(1.01);
+  }
+}
+
+@keyframes shimmer-pulse-vibrant {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.5);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.2);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes gentle-glow {
+  0%, 100% { 
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+  }
+}
+
+.shimmer-pulse-basic {
+  animation: shimmer-pulse-basic 2s ease-in-out infinite;
+}
+
+.shimmer-pulse-vibrant {
+  animation: shimmer-pulse-vibrant 2.5s ease-in-out infinite;
+}
+
+.gentle-glow {
+  animation: gentle-glow 3s ease-in-out infinite;
+}
+
 .dark {
   --background: hsl(222, 84%, 5%);
   --foreground: hsl(210, 40%, 98%);

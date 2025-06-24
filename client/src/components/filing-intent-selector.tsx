@@ -1,4 +1,4 @@
-import { Sparkles, Seedling, Archive, Heart, Recycle, Star, FileQuestion, Clock } from "lucide-react";
+import { Sparkles, Sprout, Archive, Heart, Recycle, Star, FileQuestion, Clock } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 
@@ -13,7 +13,7 @@ const filingIntents = [
     value: "seed",
     label: "Seed",
     description: "New growth potential",
-    icon: Seedling,
+    icon: Sprout,
     color: "bg-emerald-100 text-emerald-800 border-emerald-200"
   },
   {

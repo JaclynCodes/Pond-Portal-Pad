@@ -1,4 +1,4 @@
-import { Seed, Flower, TreePine, Wind, Archive } from "lucide-react";
+import { Dot, Flower, TreePine, Wind, Archive } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface GrowthStageIndicatorProps {
@@ -10,13 +10,13 @@ const growthStages = [
   {
     value: "pre-seed",
     label: "Pre-seed",
-    icon: Seed,
+    icon: Dot,
     color: "bg-slate-100 text-slate-600 border-slate-200"
   },
   {
     value: "bud",
     label: "Bud",
-    icon: Seed,
+    icon: Dot,
     color: "bg-green-100 text-green-700 border-green-200"
   },
   {

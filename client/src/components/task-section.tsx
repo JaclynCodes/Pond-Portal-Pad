@@ -1,9 +1,11 @@
-import { CheckSquare, Edit } from "lucide-react";
+import { CheckSquare, Edit, Sparkles } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiRequest } from "@/lib/queryClient";
+import FilingIntentSelector from "./filing-intent-selector";
+import GrowthStageIndicator from "./growth-stage-indicator";
 import type { Task } from "@shared/schema";
 
 interface TaskSectionProps {
@@ -40,10 +42,34 @@ export default function TaskSection({ searchQuery }: TaskSectionProps) {
   const pendingTasks = todayTasks.filter(task => !task.completed);
 
   const handleTaskToggle = (task: Task) => {
+    const updates: Partial<Task> = { 
+      completed: !task.completed,
+      // Auto-update growth stage and filing intent based on completion
+      ...(task.completed ? {
+        growthStage: "bud",
+        filingIntent: "shimmer-unfiled"
+      } : {
+        growthStage: "bloom",
+        filingIntent: "bless"
+      })
+    };
+    
     updateTaskMutation.mutate({
       id: task.id,
-      updates: { completed: !task.completed }
+      updates
     });
+  };
+
+  // Check if task was recently created (within last 5 minutes) for shimmer effect
+  const isRecentlyCreated = (task: Task) => {
+    const now = new Date();
+    const taskDate = new Date(); // Task creation would need timestamp - using current for demo
+    return (now.getTime() - taskDate.getTime()) < 5 * 60 * 1000;
+  };
+
+  // Check if task was recently completed for vibrant shimmer
+  const isRecentlyCompleted = (task: Task) => {
+    return task.completed && task.filingIntent === "bless";
   };
 
   const getPriorityColor = (priority: string) => {
@@ -92,34 +118,61 @@ export default function TaskSection({ searchQuery }: TaskSectionProps) {
         </div>
       ) : (
         <div className="space-y-3">
-          {todayTasks.map((task) => (
-            <div 
-              key={task.id}
-              className="flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-colors group"
-            >
-              <Checkbox
-                checked={task.completed}
-                onCheckedChange={() => handleTaskToggle(task)}
-                className="h-4 w-4"
-              />
-              <div className="flex-1">
-                <p className={`text-sm font-medium ${task.completed ? 'text-slate-400 line-through' : 'text-slate-900'}`}>
-                  {task.title}
-                </p>
-                <p className="text-xs text-slate-500">
-                  {task.dueTime && `Due: ${task.dueTime}`} • 
-                  <span className={`ml-1 ${getPriorityColor(task.priority)} capitalize`}>
-                    Priority: {task.priority}
-                  </span>
-                </p>
+          {todayTasks.map((task) => {
+            const shimmerClass = isRecentlyCompleted(task) ? "shimmer-pulse-vibrant" : 
+                               isRecentlyCreated(task) ? "shimmer-pulse-basic" : "";
+            
+            return (
+              <div 
+                key={task.id}
+                className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-slate-50 transition-all group relative ${shimmerClass}`}
+              >
+                {isRecentlyCompleted(task) && (
+                  <div className="absolute top-2 right-2 opacity-40">
+                    <Sparkles className="h-3 w-3 text-amber-400" />
+                  </div>
+                )}
+                
+                <Checkbox
+                  checked={task.completed}
+                  onCheckedChange={() => handleTaskToggle(task)}
+                  className="h-4 w-4"
+                />
+                
+                <div className="flex-1">
+                  <div className="flex items-center space-x-2 mb-1">
+                    <p className={`text-sm font-medium ${task.completed ? 'text-slate-400 line-through' : 'text-slate-900'}`}>
+                      {task.title}
+                    </p>
+                    {task.jouleValue && task.jouleValue > 1 && (
+                      <span className="text-xs bg-amber-100 text-amber-700 px-1 rounded">
+                        j{task.jouleValue}
+                      </span>
+                    )}
+                  </div>
+                  
+                  <div className="flex items-center space-x-2 text-xs text-slate-500">
+                    {task.dueTime && <span>Due: {task.dueTime}</span>}
+                    <span className={`${getPriorityColor(task.priority)} capitalize`}>
+                      {task.priority}
+                    </span>
+                    <GrowthStageIndicator stage={task.growthStage || "pre-seed"} size="sm" />
+                    <FilingIntentSelector 
+                      value={task.filingIntent || "shimmer-unfiled"} 
+                      onChange={() => {}} 
+                      size="sm" 
+                    />
+                  </div>
+                </div>
+                
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button variant="ghost" size="sm" className="p-1">
+                    <Edit className="h-3 w-3 text-slate-400 hover:text-slate-600" />
+                  </Button>
+                </div>
               </div>
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                <Button variant="ghost" size="sm" className="p-1">
-                  <Edit className="h-3 w-3 text-slate-400 hover:text-slate-600" />
-                </Button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
       

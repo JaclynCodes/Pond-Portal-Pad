@@ -8,6 +8,7 @@ import QuickNotes from "@/components/quick-notes";
 import MobileNav from "@/components/mobile-nav";
 import QuickActions from "@/components/quick-actions";
 import JouleTracker from "@/components/joule-tracker";
+import PondWisdom from "@/components/pond-wisdom";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -25,6 +26,11 @@ export default function Dashboard() {
 
         {/* Quick Actions */}
         <QuickActions />
+
+        {/* Pond Wisdom */}
+        <div className="mb-8">
+          <PondWisdom />
+        </div>
 
         {/* Dashboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-slide-up">
