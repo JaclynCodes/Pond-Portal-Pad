@@ -7,6 +7,8 @@ import {
   type Note, type InsertNote,
   type Message, type InsertMessage
 } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Tasks
@@ -50,35 +52,9 @@ export interface IStorage {
   deleteMessage(id: number): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private tasks: Map<number, Task>;
-  private files: Map<number, File>;
-  private events: Map<number, Event>;
-  private goals: Map<number, Goal>;
-  private notes: Map<number, Note>;
-  private messages: Map<number, Message>;
-  private currentTaskId: number;
-  private currentFileId: number;
-  private currentEventId: number;
-  private currentGoalId: number;
-  private currentNoteId: number;
-  private currentMessageId: number;
-
+export class DatabaseStorage implements IStorage {
   constructor() {
-    this.tasks = new Map();
-    this.files = new Map();
-    this.events = new Map();
-    this.goals = new Map();
-    this.notes = new Map();
-    this.messages = new Map();
-    this.currentTaskId = 1;
-    this.currentFileId = 1;
-    this.currentEventId = 1;
-    this.currentGoalId = 1;
-    this.currentNoteId = 1;
-    this.currentMessageId = 1;
-
-    // Add welcome message from the pond
+    // Initialize with welcome message
     this.createMessage({
       content: "Welcome to your personal pondspace. I'm here to help tend your digital garden with care.",
       sender: "pond",
@@ -86,203 +62,184 @@ export class MemStorage implements IStorage {
       messageType: "wisdom",
       context: "initial_welcome",
       jouleValue: 1
+    }).catch(() => {
+      // Ignore errors on initialization
     });
   }
 
   // Tasks
   async getTasks(): Promise<Task[]> {
-    return Array.from(this.tasks.values()).sort((a, b) => a.id - b.id);
+    return await db.select().from(tasks);
   }
 
   async getTask(id: number): Promise<Task | undefined> {
-    return this.tasks.get(id);
+    const [task] = await db.select().from(tasks).where(eq(tasks.id, id));
+    return task || undefined;
   }
 
   async createTask(insertTask: InsertTask): Promise<Task> {
-    const id = this.currentTaskId++;
-    const task: Task = { 
-      ...insertTask, 
-      id,
-      description: insertTask.description ?? null,
-      completed: insertTask.completed ?? false,
-      priority: insertTask.priority ?? 'medium',
-      dueDate: insertTask.dueDate ?? null,
-      dueTime: insertTask.dueTime ?? null,
-      growthStage: insertTask.growthStage ?? "pre-seed",
-      filingIntent: insertTask.filingIntent ?? "shimmer-unfiled",
-      jouleValue: insertTask.jouleValue ?? 1
-    };
-    this.tasks.set(id, task);
+    const [task] = await db
+      .insert(tasks)
+      .values(insertTask)
+      .returning();
     return task;
   }
 
   async updateTask(id: number, updates: Partial<InsertTask>): Promise<Task | undefined> {
-    const task = this.tasks.get(id);
-    if (!task) return undefined;
-    
-    const updatedTask = { ...task, ...updates };
-    this.tasks.set(id, updatedTask);
-    return updatedTask;
+    const [task] = await db
+      .update(tasks)
+      .set(updates)
+      .where(eq(tasks.id, id))
+      .returning();
+    return task || undefined;
   }
 
   async deleteTask(id: number): Promise<boolean> {
-    return this.tasks.delete(id);
+    const result = await db.delete(tasks).where(eq(tasks.id, id));
+    return (result.rowCount || 0) > 0;
   }
 
   // Files
   async getFiles(): Promise<File[]> {
-    return Array.from(this.files.values()).sort((a, b) => new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime());
+    return await db.select().from(files);
   }
 
   async getFile(id: number): Promise<File | undefined> {
-    return this.files.get(id);
+    const [file] = await db.select().from(files).where(eq(files.id, id));
+    return file || undefined;
   }
 
   async createFile(insertFile: InsertFile): Promise<File> {
-    const id = this.currentFileId++;
-    const file: File = { 
-      ...insertFile, 
-      id,
-      growthStage: insertFile.growthStage ?? "pre-seed",
-      filingIntent: insertFile.filingIntent ?? "shimmer-unfiled"
-    };
-    this.files.set(id, file);
+    const [file] = await db
+      .insert(files)
+      .values(insertFile)
+      .returning();
     return file;
   }
 
   async deleteFile(id: number): Promise<boolean> {
-    return this.files.delete(id);
+    const result = await db.delete(files).where(eq(files.id, id));
+    return (result.rowCount || 0) > 0;
   }
 
   // Events
   async getEvents(): Promise<Event[]> {
-    return Array.from(this.events.values()).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    return await db.select().from(events);
   }
 
   async getEvent(id: number): Promise<Event | undefined> {
-    return this.events.get(id);
+    const [event] = await db.select().from(events).where(eq(events.id, id));
+    return event || undefined;
   }
 
   async createEvent(insertEvent: InsertEvent): Promise<Event> {
-    const id = this.currentEventId++;
-    const event: Event = { 
-      ...insertEvent, 
-      id,
-      description: insertEvent.description ?? null,
-      color: insertEvent.color ?? "#3B82F6"
-    };
-    this.events.set(id, event);
+    const [event] = await db
+      .insert(events)
+      .values(insertEvent)
+      .returning();
     return event;
   }
 
   async updateEvent(id: number, updates: Partial<InsertEvent>): Promise<Event | undefined> {
-    const event = this.events.get(id);
-    if (!event) return undefined;
-    
-    const updatedEvent = { ...event, ...updates };
-    this.events.set(id, updatedEvent);
-    return updatedEvent;
+    const [event] = await db
+      .update(events)
+      .set(updates)
+      .where(eq(events.id, id))
+      .returning();
+    return event || undefined;
   }
 
   async deleteEvent(id: number): Promise<boolean> {
-    return this.events.delete(id);
+    const result = await db.delete(events).where(eq(events.id, id));
+    return (result.rowCount || 0) > 0;
   }
 
   // Goals
   async getGoals(): Promise<Goal[]> {
-    return Array.from(this.goals.values()).sort((a, b) => a.id - b.id);
+    return await db.select().from(goals);
   }
 
   async getGoal(id: number): Promise<Goal | undefined> {
-    return this.goals.get(id);
+    const [goal] = await db.select().from(goals).where(eq(goals.id, id));
+    return goal || undefined;
   }
 
   async createGoal(insertGoal: InsertGoal): Promise<Goal> {
-    const id = this.currentGoalId++;
-    const goal: Goal = { 
-      ...insertGoal, 
-      id,
-      description: insertGoal.description ?? null,
-      progress: insertGoal.progress ?? 0,
-      color: insertGoal.color ?? "#3B82F6"
-    };
-    this.goals.set(id, goal);
+    const [goal] = await db
+      .insert(goals)
+      .values(insertGoal)
+      .returning();
     return goal;
   }
 
   async updateGoal(id: number, updates: Partial<InsertGoal>): Promise<Goal | undefined> {
-    const goal = this.goals.get(id);
-    if (!goal) return undefined;
-    
-    const updatedGoal = { ...goal, ...updates };
-    this.goals.set(id, updatedGoal);
-    return updatedGoal;
+    const [goal] = await db
+      .update(goals)
+      .set(updates)
+      .where(eq(goals.id, id))
+      .returning();
+    return goal || undefined;
   }
 
   async deleteGoal(id: number): Promise<boolean> {
-    return this.goals.delete(id);
+    const result = await db.delete(goals).where(eq(goals.id, id));
+    return (result.rowCount || 0) > 0;
   }
 
   // Notes
   async getNotes(): Promise<Note[]> {
-    return Array.from(this.notes.values()).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    return await db.select().from(notes);
   }
 
   async getNote(id: number): Promise<Note | undefined> {
-    return this.notes.get(id);
+    const [note] = await db.select().from(notes).where(eq(notes.id, id));
+    return note || undefined;
   }
 
   async createNote(insertNote: InsertNote): Promise<Note> {
-    const id = this.currentNoteId++;
-    const note: Note = { 
-      ...insertNote, 
-      id,
-      color: insertNote.color ?? "yellow",
-      growthStage: insertNote.growthStage ?? "pre-seed",
-      filingIntent: insertNote.filingIntent ?? "shimmer-unfiled",
-      jouleValue: insertNote.jouleValue ?? 1
-    };
-    this.notes.set(id, note);
+    const [note] = await db
+      .insert(notes)
+      .values(insertNote)
+      .returning();
     return note;
   }
 
   async updateNote(id: number, updates: Partial<InsertNote>): Promise<Note | undefined> {
-    const note = this.notes.get(id);
-    if (!note) return undefined;
-    
-    const updatedNote = { ...note, ...updates };
-    this.notes.set(id, updatedNote);
-    return updatedNote;
+    const [note] = await db
+      .update(notes)
+      .set(updates)
+      .where(eq(notes.id, id))
+      .returning();
+    return note || undefined;
   }
 
   async deleteNote(id: number): Promise<boolean> {
-    return this.notes.delete(id);
+    const result = await db.delete(notes).where(eq(notes.id, id));
+    return (result.rowCount || 0) > 0;
   }
 
   // Messages
   async getMessages(): Promise<Message[]> {
-    return Array.from(this.messages.values()).sort((a, b) => 
-      new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
-    );
+    return await db.select().from(messages);
   }
 
   async getMessage(id: number): Promise<Message | undefined> {
-    return this.messages.get(id);
+    const [message] = await db.select().from(messages).where(eq(messages.id, id));
+    return message || undefined;
   }
 
   async createMessage(insertMessage: InsertMessage): Promise<Message> {
-    const message: Message = { 
-      id: this.currentMessageId++, 
-      ...insertMessage,
-      jouleValue: insertMessage.jouleValue ?? 0
-    };
-    this.messages.set(message.id, message);
+    const [message] = await db
+      .insert(messages)
+      .values(insertMessage)
+      .returning();
     return message;
   }
 
   async deleteMessage(id: number): Promise<boolean> {
-    return this.messages.delete(id);
+    const result = await db.delete(messages).where(eq(messages.id, id));
+    return (result.rowCount || 0) > 0;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
