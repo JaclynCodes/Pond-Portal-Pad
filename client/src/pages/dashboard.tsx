@@ -9,6 +9,7 @@ import MobileNav from "@/components/mobile-nav";
 import QuickActions from "@/components/quick-actions";
 import JouleTracker from "@/components/joule-tracker";
 import PondWisdom from "@/components/pond-wisdom";
+import PondChat from "@/components/pond-chat";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -49,6 +50,9 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      {/* Pond Chat Interface */}
+      <PondChat />
 
       <MobileNav />
     </div>

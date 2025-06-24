@@ -261,6 +261,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Messages endpoints
+  app.get("/api/messages", async (_req, res) => {
+    try {
+      const messages = await storage.getMessages();
+      res.json(messages);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch messages" });
+    }
+  });
+
+  app.post("/api/messages", async (req, res) => {
+    try {
+      const message = await storage.createMessage(req.body);
+      res.json(message);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create message" });
+    }
+  });
+
+  app.delete("/api/messages/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const success = await storage.deleteMessage(id);
+      if (!success) {
+        return res.status(404).json({ error: "Message not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete message" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

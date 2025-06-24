@@ -1,10 +1,11 @@
 import { 
-  tasks, files, events, goals, notes,
+  tasks, files, events, goals, notes, messages,
   type Task, type InsertTask,
   type File, type InsertFile,
   type Event, type InsertEvent,
   type Goal, type InsertGoal,
-  type Note, type InsertNote
+  type Note, type InsertNote,
+  type Message, type InsertMessage
 } from "@shared/schema";
 
 export interface IStorage {
@@ -41,6 +42,12 @@ export interface IStorage {
   createNote(note: InsertNote): Promise<Note>;
   updateNote(id: number, updates: Partial<InsertNote>): Promise<Note | undefined>;
   deleteNote(id: number): Promise<boolean>;
+
+  // Messages
+  getMessages(): Promise<Message[]>;
+  getMessage(id: number): Promise<Message | undefined>;
+  createMessage(message: InsertMessage): Promise<Message>;
+  deleteMessage(id: number): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -49,11 +56,13 @@ export class MemStorage implements IStorage {
   private events: Map<number, Event>;
   private goals: Map<number, Goal>;
   private notes: Map<number, Note>;
+  private messages: Map<number, Message>;
   private currentTaskId: number;
   private currentFileId: number;
   private currentEventId: number;
   private currentGoalId: number;
   private currentNoteId: number;
+  private currentMessageId: number;
 
   constructor() {
     this.tasks = new Map();
@@ -61,11 +70,23 @@ export class MemStorage implements IStorage {
     this.events = new Map();
     this.goals = new Map();
     this.notes = new Map();
+    this.messages = new Map();
     this.currentTaskId = 1;
     this.currentFileId = 1;
     this.currentEventId = 1;
     this.currentGoalId = 1;
     this.currentNoteId = 1;
+    this.currentMessageId = 1;
+
+    // Add welcome message from the pond
+    this.createMessage({
+      content: "Welcome to your personal pondspace. I'm here to help tend your digital garden with care.",
+      sender: "pond",
+      timestamp: new Date().toISOString(),
+      messageType: "wisdom",
+      context: "initial_welcome",
+      jouleValue: 1
+    });
   }
 
   // Tasks
@@ -236,6 +257,31 @@ export class MemStorage implements IStorage {
 
   async deleteNote(id: number): Promise<boolean> {
     return this.notes.delete(id);
+  }
+
+  // Messages
+  async getMessages(): Promise<Message[]> {
+    return Array.from(this.messages.values()).sort((a, b) => 
+      new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+    );
+  }
+
+  async getMessage(id: number): Promise<Message | undefined> {
+    return this.messages.get(id);
+  }
+
+  async createMessage(insertMessage: InsertMessage): Promise<Message> {
+    const message: Message = { 
+      id: this.currentMessageId++, 
+      ...insertMessage,
+      jouleValue: insertMessage.jouleValue ?? 0
+    };
+    this.messages.set(message.id, message);
+    return message;
+  }
+
+  async deleteMessage(id: number): Promise<boolean> {
+    return this.messages.delete(id);
   }
 }
 

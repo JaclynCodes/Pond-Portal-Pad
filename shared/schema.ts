@@ -54,11 +54,22 @@ export const notes = pgTable("notes", {
   jouleValue: integer("joule_value").default(1), // j1-j5 energy value
 });
 
+export const messages = pgTable("messages", {
+  id: serial("id").primaryKey(),
+  content: text("content").notNull(),
+  sender: text("sender").notNull(), // 'user' or 'pond'
+  timestamp: text("timestamp").notNull(),
+  messageType: text("message_type").default("chat"), // chat, wisdom, care-reminder, blessing
+  context: text("context"), // optional context about what triggered the message
+  jouleValue: integer("joule_value").default(0), // energy gained from interaction
+});
+
 export const insertTaskSchema = createInsertSchema(tasks).omit({ id: true });
 export const insertFileSchema = createInsertSchema(files).omit({ id: true });
 export const insertEventSchema = createInsertSchema(events).omit({ id: true });
 export const insertGoalSchema = createInsertSchema(goals).omit({ id: true });
 export const insertNoteSchema = createInsertSchema(notes).omit({ id: true });
+export const insertMessageSchema = createInsertSchema(messages).omit({ id: true });
 
 export type InsertTask = z.infer<typeof insertTaskSchema>;
 export type Task = typeof tasks.$inferSelect;
@@ -74,3 +85,6 @@ export type Goal = typeof goals.$inferSelect;
 
 export type InsertNote = z.infer<typeof insertNoteSchema>;
 export type Note = typeof notes.$inferSelect;
+
+export type InsertMessage = z.infer<typeof insertMessageSchema>;
+export type Message = typeof messages.$inferSelect;
