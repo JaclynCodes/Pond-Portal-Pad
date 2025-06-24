@@ -7,6 +7,7 @@ import GoalProgress from "@/components/goal-progress";
 import QuickNotes from "@/components/quick-notes";
 import MobileNav from "@/components/mobile-nav";
 import QuickActions from "@/components/quick-actions";
+import JouleTracker from "@/components/joule-tracker";
 
 export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -18,8 +19,8 @@ export default function Dashboard() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Dashboard Header */}
         <div className="mb-8 animate-fade-in">
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">Good morning!</h2>
-          <p className="text-slate-600">Here's what's happening with your projects today.</p>
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">Welcome to your Pondspace</h2>
+          <p className="text-slate-600">Your digital garden where thoughts grow with care.</p>
         </div>
 
         {/* Quick Actions */}
@@ -35,6 +36,7 @@ export default function Dashboard() {
 
           {/* Right Column */}
           <div className="space-y-8">
+            <JouleTracker />
             <CalendarWidget />
             <GoalProgress />
             <QuickNotes searchQuery={searchQuery} />

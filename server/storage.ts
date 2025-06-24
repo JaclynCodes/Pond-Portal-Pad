@@ -79,7 +79,18 @@ export class MemStorage implements IStorage {
 
   async createTask(insertTask: InsertTask): Promise<Task> {
     const id = this.currentTaskId++;
-    const task: Task = { ...insertTask, id };
+    const task: Task = { 
+      ...insertTask, 
+      id,
+      description: insertTask.description ?? null,
+      completed: insertTask.completed ?? false,
+      priority: insertTask.priority ?? 'medium',
+      dueDate: insertTask.dueDate ?? null,
+      dueTime: insertTask.dueTime ?? null,
+      growthStage: insertTask.growthStage ?? "pre-seed",
+      filingIntent: insertTask.filingIntent ?? "shimmer-unfiled",
+      jouleValue: insertTask.jouleValue ?? 1
+    };
     this.tasks.set(id, task);
     return task;
   }
@@ -108,7 +119,12 @@ export class MemStorage implements IStorage {
 
   async createFile(insertFile: InsertFile): Promise<File> {
     const id = this.currentFileId++;
-    const file: File = { ...insertFile, id };
+    const file: File = { 
+      ...insertFile, 
+      id,
+      growthStage: insertFile.growthStage ?? "pre-seed",
+      filingIntent: insertFile.filingIntent ?? "shimmer-unfiled"
+    };
     this.files.set(id, file);
     return file;
   }
@@ -128,7 +144,12 @@ export class MemStorage implements IStorage {
 
   async createEvent(insertEvent: InsertEvent): Promise<Event> {
     const id = this.currentEventId++;
-    const event: Event = { ...insertEvent, id };
+    const event: Event = { 
+      ...insertEvent, 
+      id,
+      description: insertEvent.description ?? null,
+      color: insertEvent.color ?? "#3B82F6"
+    };
     this.events.set(id, event);
     return event;
   }
@@ -157,7 +178,13 @@ export class MemStorage implements IStorage {
 
   async createGoal(insertGoal: InsertGoal): Promise<Goal> {
     const id = this.currentGoalId++;
-    const goal: Goal = { ...insertGoal, id };
+    const goal: Goal = { 
+      ...insertGoal, 
+      id,
+      description: insertGoal.description ?? null,
+      progress: insertGoal.progress ?? 0,
+      color: insertGoal.color ?? "#3B82F6"
+    };
     this.goals.set(id, goal);
     return goal;
   }
@@ -186,7 +213,14 @@ export class MemStorage implements IStorage {
 
   async createNote(insertNote: InsertNote): Promise<Note> {
     const id = this.currentNoteId++;
-    const note: Note = { ...insertNote, id };
+    const note: Note = { 
+      ...insertNote, 
+      id,
+      color: insertNote.color ?? "yellow",
+      growthStage: insertNote.growthStage ?? "pre-seed",
+      filingIntent: insertNote.filingIntent ?? "shimmer-unfiled",
+      jouleValue: insertNote.jouleValue ?? 1
+    };
     this.notes.set(id, note);
     return note;
   }

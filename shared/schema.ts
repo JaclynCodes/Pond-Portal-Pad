@@ -10,6 +10,9 @@ export const tasks = pgTable("tasks", {
   priority: text("priority").notNull().default("medium"), // high, medium, low
   dueDate: text("due_date"),
   dueTime: text("due_time"),
+  growthStage: text("growth_stage").default("pre-seed"), // pre-seed, bud, bloom, drift, trace
+  filingIntent: text("filing_intent").default("shimmer-unfiled"), // seed, preserve, ripple-downstream, bless, archive, compost, shimmer-unfiled, forget-me-not
+  jouleValue: integer("joule_value").default(1), // j1-j5 energy value
 });
 
 export const files = pgTable("files", {
@@ -20,6 +23,8 @@ export const files = pgTable("files", {
   type: text("type").notNull(),
   category: text("category").notNull(),
   uploadDate: text("upload_date").notNull(),
+  growthStage: text("growth_stage").default("pre-seed"), // pre-seed, bud, bloom, drift, trace
+  filingIntent: text("filing_intent").default("shimmer-unfiled"), // seed, preserve, ripple-downstream, bless, archive, compost, shimmer-unfiled, forget-me-not
 });
 
 export const events = pgTable("events", {
@@ -44,6 +49,9 @@ export const notes = pgTable("notes", {
   content: text("content").notNull(),
   color: text("color").default("yellow"),
   createdAt: text("created_at").notNull(),
+  growthStage: text("growth_stage").default("pre-seed"), // pre-seed, bud, bloom, drift, trace
+  filingIntent: text("filing_intent").default("shimmer-unfiled"), // seed, preserve, ripple-downstream, bless, archive, compost, shimmer-unfiled, forget-me-not
+  jouleValue: integer("joule_value").default(1), // j1-j5 energy value
 });
 
 export const insertTaskSchema = createInsertSchema(tasks).omit({ id: true });

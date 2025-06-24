@@ -13,7 +13,7 @@ export default function Navigation({ searchQuery, onSearchChange }: NavigationPr
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-4">
             <div className="flex-shrink-0">
-              <h1 className="text-xl font-bold text-primary">ProductiveSpace</h1>
+              <h1 className="text-xl font-bold text-primary">PondSpace</h1>
             </div>
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
