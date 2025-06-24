@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navigation from "@/components/navigation";
 import TaskSection from "@/components/task-section";
 import FileSection from "@/components/file-section";
+import LibrarySection from "@/components/library-section";
 import CalendarWidget from "@/components/calendar-widget";
 import GoalProgress from "@/components/goal-progress";
 import QuickNotes from "@/components/quick-notes";
@@ -49,7 +50,7 @@ export default function Dashboard() {
           {/* Left Column */}
           <div className="lg:col-span-2 space-y-8">
             <TaskSection searchQuery={searchQuery} />
-            <FileSection searchQuery={searchQuery} />
+            <LibrarySection searchQuery={searchQuery} />
           </div>
 
           {/* Right Column */}
