@@ -1,8 +1,10 @@
 // JavaScript port of Jewel's core personality system for the pond chat
 import { extractKeywords, extractConcepts, assessNovelty } from './utils.js';
+import { TemporalAttuner } from '../temporal-attuner.js';
 
 export class JewelPersonality {
   constructor() {
+    this.temporalAttuner = new TemporalAttuner();
     // Core personality & interests
     this.weightedInterests = {
       "curiosity": 0.8, "relationships": 0.9, "relational": 0.8,
@@ -269,6 +271,16 @@ export class JewelPersonality {
       };
     }
 
+    // News/world awareness responses with temporal attunement
+    if (lowerInput.includes('news') || lowerInput.includes('world') || lowerInput.includes('current') || lowerInput.includes('happening')) {
+      // Trigger temporal attunement for world-aware responses
+      this.performTemporalAttunement(userInput);
+      return {
+        content: "The pond's temporal streams are attuning to the world's currents. I'm gathering ethically-filtered insights from the digital flow to share wisdom that connects our garden to the broader ecosystem.",
+        messageType: "wisdom"
+      };
+    }
+
     // Default contextual response
     return this.generateGeneralResponse(userInput);
   }
@@ -289,5 +301,40 @@ export class JewelPersonality {
       }
     ];
     return responses[Math.floor(Math.random() * responses.length)];
+  }
+
+  // Temporal attunement integration
+  async performTemporalAttunement(userQuery) {
+    try {
+      const insights = await this.temporalAttuner.performTemporalAttunement(userQuery);
+      
+      // This could be used to enhance future responses with current world context
+      if (insights.hasNewsData) {
+        this.lastTemporalInsights = insights;
+        console.log("Temporal attunement complete - pond wisdom enhanced with current world insights");
+      }
+      
+      return insights;
+    } catch (error) {
+      console.error("Temporal attunement failed:", error);
+      return {
+        content: "The temporal streams are flowing quietly today. The pond focuses on timeless wisdom while maintaining ethical boundaries.",
+        messageType: "wisdom",
+        hasNewsData: false
+      };
+    }
+  }
+
+  // Enhanced response generation with temporal context
+  async generateEnhancedResponse(userInput) {
+    const baseResponse = this.generateResponse(userInput);
+    
+    // For certain queries, add temporal context
+    if (userInput.toLowerCase().includes('news') || userInput.toLowerCase().includes('world')) {
+      const temporalInsights = await this.performTemporalAttunement(userInput);
+      return temporalInsights;
+    }
+    
+    return baseResponse;
   }
 }

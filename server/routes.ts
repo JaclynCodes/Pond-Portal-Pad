@@ -285,7 +285,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         setTimeout(async () => {
           try {
             console.log("Generating Jewel response for:", message.content);
-            const response = jewel.generateResponse(message.content);
+            
+            // Use enhanced response for temporal attunement queries
+            let response;
+            if (message.content.toLowerCase().includes('news') || 
+                message.content.toLowerCase().includes('world') || 
+                message.content.toLowerCase().includes('current')) {
+              response = await jewel.generateEnhancedResponse(message.content);
+            } else {
+              response = jewel.generateResponse(message.content);
+            }
+            
             console.log("Jewel response:", response);
             
             await storage.createMessage({
