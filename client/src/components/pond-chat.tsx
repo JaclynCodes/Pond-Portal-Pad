@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Send, MessageCircle, Sparkles, Heart, Leaf } from "lucide-react";
+import { Send, MessageCircle, Sparkles, Heart, Leaf, Clock, Globe, FileText, Target, Lightbulb, Settings } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
