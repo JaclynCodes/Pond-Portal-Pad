@@ -286,6 +286,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             console.log("Generating Jewel response for:", message.content);
             
+            // Check if this is a filing request
+            const isFilingRequest = message.content.toLowerCase().includes('file') || 
+                                   message.content.toLowerCase().includes('organize') ||
+                                   message.content.toLowerCase().includes('tidy') ||
+                                   message.content.toLowerCase().includes('sort');
+            
+            if (isFilingRequest) {
+              // Perform automated filing
+              const tasks = await storage.getTasks();
+              const notes = await storage.getNotes();
+              
+              const filedItems = [];
+              
+              // File unfiled tasks
+              for (const task of tasks) {
+                if (!task.filingIntent || task.filingIntent === 'shimmer-unfiled') {
+                  const filing = jewel.analyzeItemForFiling(task, 'task');
+                  await storage.updateTask(task.id, {
+                    filingIntent: filing.filingIntent,
+                    growthStage: filing.growthStage
+                  });
+                  filedItems.push({ ...task, ...filing });
+                }
+              }
+              
+              // File unfiled notes
+              for (const note of notes) {
+                if (!note.filingIntent || note.filingIntent === 'shimmer-unfiled') {
+                  const filing = jewel.analyzeItemForFiling(note, 'note');
+                  await storage.updateNote(note.id, {
+                    filingIntent: filing.filingIntent,
+                    growthStage: filing.growthStage
+                  });
+                  filedItems.push({ ...note, ...filing });
+                }
+              }
+              
+              const response = jewel.generateFilingResponse(filedItems);
+              
+              await storage.createMessage({
+                content: response.content,
+                sender: "pond",
+                timestamp: new Date().toISOString(),
+                messageType: response.messageType || "pond",
+                context: "filing_response",
+                jouleValue: 2
+              });
+              return;
+            }
+            
             // Use enhanced response for temporal attunement queries
             let response;
             if (message.content.toLowerCase().includes('news') || 

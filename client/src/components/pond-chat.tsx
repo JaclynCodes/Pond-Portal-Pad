@@ -171,11 +171,11 @@ export default function PondChat() {
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => setNewMessage("Help me organize my files better")}
+                onClick={() => setNewMessage("Please file and organize my unfiled items")}
                 className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
               >
                 <FileText className="h-3 w-3 mr-1" />
-                Files
+                File
               </Button>
               <Button
                 type="button"
