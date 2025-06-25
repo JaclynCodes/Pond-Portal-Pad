@@ -154,67 +154,70 @@ export default function PondChat() {
 
         <form onSubmit={handleSubmit} className="p-6 border-t-2 border-cyan-400/50 bg-black/90">
           {/* Quick Action Buttons */}
-          <div className="mb-4 flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setNewMessage("What's happening in the world today?")}
-              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
-            >
-              <Globe className="h-3 w-3 mr-1" />
-              World
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setNewMessage("Help me organize my files better")}
-              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
-            >
-              <FileText className="h-3 w-3 mr-1" />
-              Files
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setNewMessage("Show me pond wisdom for productivity")}
-              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
-            >
-              <Lightbulb className="h-3 w-3 mr-1" />
-              Wisdom
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setNewMessage("Help me set meaningful goals")}
-              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
-            >
-              <Target className="h-3 w-3 mr-1" />
-              Goals
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setNewMessage("Explain the pond metaphor")}
-              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
-            >
-              <Heart className="h-3 w-3 mr-1" />
-              Pond
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setNewMessage("What are joules and how do they work?")}
-              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
-            >
-              <Sparkles className="h-3 w-3 mr-1" />
-              Joules
-            </Button>
+          <div className="mb-4">
+            <div className="text-xs text-cyan-500/70 font-mono mb-2">QUICK_ACTIONS:</div>
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNewMessage("What's happening in the world today?")}
+                className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
+              >
+                <Globe className="h-3 w-3 mr-1" />
+                World
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNewMessage("Help me organize my files better")}
+                className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
+              >
+                <FileText className="h-3 w-3 mr-1" />
+                Files
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNewMessage("Show me pond wisdom for productivity")}
+                className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
+              >
+                <Lightbulb className="h-3 w-3 mr-1" />
+                Wisdom
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNewMessage("Help me set meaningful goals")}
+                className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
+              >
+                <Target className="h-3 w-3 mr-1" />
+                Goals
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNewMessage("Explain the pond metaphor")}
+                className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
+              >
+                <Heart className="h-3 w-3 mr-1" />
+                Pond
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setNewMessage("What are joules and how do they work?")}
+                className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs transition-all duration-200 hover:shadow-lg hover:shadow-cyan-400/20"
+              >
+                <Sparkles className="h-3 w-3 mr-1" />
+                Joules
+              </Button>
+            </div>
           </div>
 
           <div className="flex space-x-3">
