@@ -99,7 +99,8 @@ ProductiveSpace is a full-stack web application that serves as a personal produc
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Preferred aesthetic: Synthwave/cyberpunk CRT monitor vibes with cute elements - neon colors, retro grid patterns, glitch effects, and holographic styling.
+Preferred aesthetic: Synthwave/cyberpunk CRT monitor vibes with cute elements - turquoise/cyan neon colors, retro grid patterns, glitch effects, and holographic styling.
+Preferred layout: Chat interface as main central feature with large conversation space.
 
 ## Recent Changes
 
@@ -131,6 +132,9 @@ June 24, 2025:
 - ✓ Fixed chat interface to be static and always visible with input field
 - ✓ Integrated temporal attunement system for ethically-filtered news insights
 - ✓ Enhanced Jewel AI with world-awareness and current events integration
+- ✓ Redesigned layout with chat as main central feature in large left column
+- ✓ Transformed color scheme from green to beautiful turquoise/cyan glow
+- ✓ Increased chat space to 500px height for better conversation experience
 
 ## Changelog
 
