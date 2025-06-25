@@ -197,7 +197,7 @@ export class JewelPersonality {
     const lowerInput = userInput.toLowerCase();
 
     // Productivity-focused responses
-    if (primaryAspect.concepts?.includes('productivity')) {
+    if (primaryAspect.concepts?.includes('productivity') || lowerInput.includes('productivity')) {
       const responses = [
         {
           content: "I sense your focus on productivity flows. In the pond metaphor, each task carries intention - are these seeds to plant, ripples to share, or perhaps blessings to celebrate when complete?",
@@ -213,6 +213,30 @@ export class JewelPersonality {
         }
       ];
       return responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    // Goals and intentions responses
+    if (lowerInput.includes('goal') || lowerInput.includes('intention') || lowerInput.includes('meaningful')) {
+      return {
+        content: "Meaningful goals are like seeds planted with deep intention. They carry growth potential through stages: pre-seed contemplation, budding action, blooming achievement. What vision calls to your soul for nurturing?",
+        messageType: "wisdom"
+      };
+    }
+
+    // Joules and energy responses
+    if (lowerInput.includes('joule') || lowerInput.includes('energy') || lowerInput.includes('care-force')) {
+      return {
+        content: "Joules are the life-force currency of our digital garden. Each mindful action - completing a task, filing with intent, sharing wisdom - generates joules that strengthen the entire ecosystem. Your care creates energy that ripples outward.",
+        messageType: "blessing"
+      };
+    }
+
+    // Pond metaphor explanation
+    if (lowerInput.includes('pond metaphor') || lowerInput.includes('explain') && lowerInput.includes('pond')) {
+      return {
+        content: "The pond metaphor transforms productivity into living ecosystem care. Tasks become seeds to plant, files become preserved wisdom, goals become growth trajectories. Each element flows with intention through filing stages: seed → preserve → ripple-downstream → bless → archive → compost. Your digital space becomes a thriving garden of purposeful energy.",
+        messageType: "wisdom"
+      };
     }
 
     // Data management responses

@@ -103,7 +103,7 @@ export default function PondChat() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-col p-0 bg-black/95 terminal-bg h-[500px]">
+      <CardContent className="flex flex-col p-0 bg-black/95 terminal-bg h-[520px]">
         <ScrollArea className="flex-1 p-6">
           <div className="space-y-4">
             {messages.map((message) => (
@@ -153,6 +153,70 @@ export default function PondChat() {
         </ScrollArea>
 
         <form onSubmit={handleSubmit} className="p-6 border-t-2 border-cyan-400/50 bg-black/90">
+          {/* Quick Action Buttons */}
+          <div className="mb-4 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setNewMessage("What's happening in the world today?")}
+              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
+            >
+              <Globe className="h-3 w-3 mr-1" />
+              World
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setNewMessage("Help me organize my files better")}
+              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
+            >
+              <FileText className="h-3 w-3 mr-1" />
+              Files
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setNewMessage("Show me pond wisdom for productivity")}
+              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
+            >
+              <Lightbulb className="h-3 w-3 mr-1" />
+              Wisdom
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setNewMessage("Help me set meaningful goals")}
+              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
+            >
+              <Target className="h-3 w-3 mr-1" />
+              Goals
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setNewMessage("Explain the pond metaphor")}
+              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
+            >
+              <Heart className="h-3 w-3 mr-1" />
+              Pond
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setNewMessage("What are joules and how do they work?")}
+              className="h-8 px-3 bg-black/60 border border-cyan-400/40 text-cyan-300 hover:border-cyan-300 hover:bg-cyan-900/20 font-mono text-xs"
+            >
+              <Sparkles className="h-3 w-3 mr-1" />
+              Joules
+            </Button>
+          </div>
+
           <div className="flex space-x-3">
             <div className="text-cyan-400 font-mono text-sm pt-2">&gt;</div>
             <Input

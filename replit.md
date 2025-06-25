@@ -135,6 +135,8 @@ June 24, 2025:
 - ✓ Redesigned layout with chat as main central feature in large left column
 - ✓ Transformed color scheme from green to beautiful turquoise/cyan glow
 - ✓ Increased chat space to 500px height for better conversation experience
+- ✓ Added contextual quick-action buttons for common pond interactions
+- ✓ Enhanced Jewel responses for goals, joules, and pond metaphor queries
 
 ## Changelog
 
