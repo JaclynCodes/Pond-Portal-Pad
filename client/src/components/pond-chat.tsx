@@ -81,29 +81,29 @@ export default function PondChat() {
   };
 
   return (
-    <Card className="w-full max-w-2xl bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 border-4 border-green-400/80 shadow-2xl crt-screen">
-      <CardHeader className="pb-3 bg-gradient-to-r from-green-800 to-green-600 text-green-100 rounded-t-lg relative overflow-hidden retro-header">
+    <Card className="w-full bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 border-4 border-cyan-400/80 shadow-2xl crt-screen">
+      <CardHeader className="pb-3 bg-gradient-to-r from-cyan-800 to-cyan-600 text-cyan-100 rounded-t-lg relative overflow-hidden retro-header">
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="flex items-center justify-between relative z-10">
           <div className="flex items-center space-x-3">
-            <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+            <div className="w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></div>
             <CardTitle className="text-xl font-semibold flex items-center font-mono tracking-wider">
-              <span className="retro-glow text-green-300">◈ POND.COPILOT ◈</span>
+              <span className="cyber-glow text-cyan-300">◈ POND.COPILOT ◈</span>
             </CardTitle>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="text-xs font-mono text-green-300">READY</div>
+            <div className="text-xs font-mono text-cyan-300">READY</div>
           </div>
         </div>
-        <div className="text-sm text-green-200 font-mono relative z-10 mt-2">
+        <div className="text-sm text-cyan-200 font-mono relative z-10 mt-2">
           &gt; NEURAL_INTERFACE_V2.1 :: CONNECTION_STABLE
         </div>
-        <div className="text-xs text-green-400 font-mono relative z-10 opacity-70">
+        <div className="text-xs text-cyan-400 font-mono relative z-10 opacity-70">
           // Your digital garden companion system
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-col p-0 bg-black/95 terminal-bg h-96">
+      <CardContent className="flex flex-col p-0 bg-black/95 terminal-bg h-[500px]">
         <ScrollArea className="flex-1 p-6">
           <div className="space-y-4">
             {messages.map((message) => (
@@ -115,7 +115,7 @@ export default function PondChat() {
                   className={`max-w-[85%] px-4 py-3 font-mono text-sm border-2 rounded-none ${
                     message.sender === "user"
                       ? "bg-gradient-to-r from-blue-900/80 to-purple-900/80 text-blue-200 border-blue-400/60"
-                      : "bg-gradient-to-r from-green-900/60 to-green-800/60 text-green-200 border-green-400/60"
+                      : "bg-gradient-to-r from-cyan-900/60 to-cyan-800/60 text-cyan-200 border-cyan-400/60"
                   } retro-message`}
                 >
                   <div className="flex items-start space-x-2">
@@ -123,7 +123,7 @@ export default function PondChat() {
                     <div className="flex-1">
                       <div className="flex items-start space-x-2">
                         <span className={`text-xs ${
-                          message.sender === "user" ? "text-blue-400" : "text-green-400"
+                          message.sender === "user" ? "text-blue-400" : "text-cyan-400"
                         } mt-1`}>
                           {message.sender === "user" ? "USER>" : "POND>"}
                         </span>
@@ -131,7 +131,7 @@ export default function PondChat() {
                           <p className="text-sm leading-relaxed">{message.content}</p>
                           <div className="flex items-center justify-between mt-2">
                             <span className={`text-xs font-mono ${
-                              message.sender === "user" ? "text-blue-300/70" : "text-green-300/70"
+                              message.sender === "user" ? "text-blue-300/70" : "text-cyan-300/70"
                             }`}>
                               [{formatTime(message.timestamp)}]
                             </span>
@@ -152,26 +152,26 @@ export default function PondChat() {
           </div>
         </ScrollArea>
 
-        <form onSubmit={handleSubmit} className="p-6 border-t-2 border-green-400/50 bg-black/90">
+        <form onSubmit={handleSubmit} className="p-6 border-t-2 border-cyan-400/50 bg-black/90">
           <div className="flex space-x-3">
-            <div className="text-green-400 font-mono text-sm pt-2">&gt;</div>
+            <div className="text-cyan-400 font-mono text-sm pt-2">&gt;</div>
             <Input
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               placeholder="ENTER_COMMAND_OR_QUERY..."
-              className="flex-1 bg-black border-2 border-green-400/60 text-green-300 font-mono placeholder:text-green-500/50 rounded-none focus:border-green-300 focus:ring-2 focus:ring-green-400/30 retro-input"
+              className="flex-1 bg-black border-2 border-cyan-400/60 text-cyan-300 font-mono placeholder:text-cyan-500/50 rounded-none focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/30 retro-input"
               disabled={createMessageMutation.isPending}
               autoFocus
             />
             <Button
               type="submit"
               disabled={!newMessage.trim() || createMessageMutation.isPending}
-              className="bg-gradient-to-r from-green-700 to-green-600 hover:from-green-600 hover:to-green-500 px-4 border-2 border-green-400/60 rounded-none text-green-100 font-mono"
+              className="bg-gradient-to-r from-cyan-700 to-cyan-600 hover:from-cyan-600 hover:to-cyan-500 px-4 border-2 border-cyan-400/60 rounded-none text-cyan-100 font-mono"
             >
               <Send className="h-4 w-4" />
             </Button>
           </div>
-          <div className="text-xs text-green-500/70 font-mono mt-2">
+          <div className="text-xs text-cyan-500/70 font-mono mt-2">
             STATUS: {createMessageMutation.isPending ? "PROCESSING..." : "AWAITING_INPUT"}
           </div>
         </form>

@@ -49,14 +49,14 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-slide-up">
           {/* Left Column */}
           <div className="lg:col-span-2 space-y-8">
-            <TaskSection searchQuery={searchQuery} />
+            <PondChat />
             <LibrarySection searchQuery={searchQuery} />
           </div>
 
           {/* Right Column */}
           <div className="space-y-8">
             <JouleTracker />
-            <PondChat />
+            <TaskSection searchQuery={searchQuery} />
             <CalendarWidget />
             <GoalProgress />
             <QuickNotes searchQuery={searchQuery} />
