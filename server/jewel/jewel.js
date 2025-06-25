@@ -361,4 +361,93 @@ export class JewelPersonality {
     
     return baseResponse;
   }
+
+  // Filing system capabilities
+  analyzeItemForFiling(item, itemType) {
+    const content = item.content || item.title || item.name || '';
+    const lowerContent = content.toLowerCase();
+    
+    // Determine filing intent based on content analysis
+    let filingIntent = 'shimmer-unfiled';
+    let growthStage = 'pre-seed';
+    
+    // Analyze content for filing intent
+    if (lowerContent.includes('idea') || lowerContent.includes('concept') || lowerContent.includes('maybe')) {
+      filingIntent = 'seed';
+      growthStage = 'pre-seed';
+    } else if (lowerContent.includes('important') || lowerContent.includes('keep') || lowerContent.includes('reference')) {
+      filingIntent = 'preserve';
+      growthStage = 'bud';
+    } else if (lowerContent.includes('share') || lowerContent.includes('tell') || lowerContent.includes('show')) {
+      filingIntent = 'ripple-downstream';
+      growthStage = 'bloom';
+    } else if (lowerContent.includes('love') || lowerContent.includes('amazing') || lowerContent.includes('beautiful')) {
+      filingIntent = 'bless';
+      growthStage = 'bloom';
+    } else if (lowerContent.includes('done') || lowerContent.includes('completed') || lowerContent.includes('finished')) {
+      filingIntent = 'archive';
+      growthStage = 'drift';
+    } else if (lowerContent.includes('old') || lowerContent.includes('outdated') || lowerContent.includes('delete')) {
+      filingIntent = 'compost';
+      growthStage = 'trace';
+    }
+    
+    // Special handling for seedsite files
+    if (lowerContent.includes('seedsite')) {
+      filingIntent = 'seed';
+      growthStage = 'pre-seed';
+    }
+    
+    // Special handling for different item types
+    if (itemType === 'task') {
+      if (item.completed) {
+        filingIntent = 'archive';
+        growthStage = 'drift';
+      } else if (item.priority === 'high') {
+        filingIntent = 'preserve';
+        growthStage = 'bud';
+      }
+    } else if (itemType === 'note') {
+      if (item.color === 'yellow' || item.color === 'orange') {
+        filingIntent = 'preserve';
+        growthStage = 'bud';
+      }
+    } else if (itemType === 'file') {
+      filingIntent = 'preserve';
+      growthStage = 'bud';
+    }
+    
+    return { filingIntent, growthStage };
+  }
+
+  generateFilingResponse(filedItems) {
+    const totalItems = filedItems.length;
+    
+    if (totalItems === 0) {
+      return {
+        content: "Your digital garden flows with beautiful organization already! All items carry clear intentions and growth stages. The ecosystem harmonizes perfectly.",
+        messageType: "blessing"
+      };
+    }
+    
+    const intents = filedItems.map(item => item.filingIntent);
+    const uniqueIntents = [...new Set(intents)];
+    
+    const responses = [
+      {
+        content: `I've tended to ${totalItems} items in your digital garden! Filed with intentions: ${uniqueIntents.join(', ')}. Each piece now flows with purposeful energy through the ecosystem.`,
+        messageType: "blessing"
+      },
+      {
+        content: `Digital garden care complete ✨ ${totalItems} items have found their proper growth stages. The pond's organizational harmony strengthens with each mindful filing.`,
+        messageType: "care-reminder"
+      },
+      {
+        content: `Ecosystem filing flow activated! ${totalItems} fragments now carry clear intentions. Your productivity pond grows more vibrant with this conscious curation.`,
+        messageType: "wisdom"
+      }
+    ];
+    
+    return responses[Math.floor(Math.random() * responses.length)];
+  }
 }
