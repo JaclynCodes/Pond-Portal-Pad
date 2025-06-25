@@ -56,15 +56,13 @@ export default function Dashboard() {
           {/* Right Column */}
           <div className="space-y-8">
             <JouleTracker />
+            <PondChat />
             <CalendarWidget />
             <GoalProgress />
             <QuickNotes searchQuery={searchQuery} />
           </div>
         </div>
       </div>
-
-      {/* Pond Chat Interface */}
-      <PondChat />
 
       <MobileNav />
     </div>

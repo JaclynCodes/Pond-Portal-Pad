@@ -1,0 +1,92 @@
+# temporal_attuner_prototype.py
+import requests
+import os
+import json
+
+# NEW: Import the attune_to_live_news function from local_pond_attuner
+# This assumes local_pond_attuner.py is in the same directory (seedsite/) as this script
+from local_pond_attuner import attune_to_live_news
+
+# --- Configuration ---
+NEWS_API_KEY = os.getenv("4d5b169e380d41cc9ae5d8a5c66aa9f4") # Securely load API key
+NEWS_API_URL = "https://newsapi.org/v2/everything"
+DEFAULT_QUERY = "AI ethics OR responsible AI"
+
+# --- Ethical Filtering Guardrails ---
+def apply_ethical_filters(article_content):
+    """
+    Applies basic ethical filters to article content.
+    This is a rudimentary example; real filters are complex.
+    """
+    # Rule 1: Basic content filter for potentially harmful keywords
+    harmful_keywords = ["hate speech", "violence promotion", "explicit content", "misinformation"]
+    if any(keyword in article_content.lower() for keyword in harmful_keywords):
+        return None
+
+    # Rule 2: Simple check for extreme sentiment (conceptual bias detection)
+    if "absolutely destroy" in article_content.lower() and "competitor" in article_content.lower():
+        return None
+
+    # Rule 3: Check for privacy violations (conceptual, very basic for public news)
+    if "SSN:" in article_content or "Credit Card:" in article_content: # Basic check for PII
+        return None
+
+    return article_content
+
+# --- Data Foraging ---
+def fetch_recent_news(query=DEFAULT_QUERY, page_size=5):
+    """Fetches recent news articles from NewsAPI.org."""
+    if not NEWS_API_KEY:
+        print("Error: NEWS_API_KEY environment variable not set.")
+        return []
+
+    params = {
+        "q": query,
+        "pageSize": page_size,
+        "apiKey": NEWS_API_KEY,
+        "language": "en",
+        "sortBy": "relevancy"
+    }
+
+    try:
+        response = requests.get(NEWS_API_URL, params=params)
+        response.raise_for_status()
+        articles_data = response.json()
+
+        filtered_articles = []
+        for article in articles_data.get('articles', []):
+            content_to_filter = article.get('title', '') + " " + article.get('description', '') + " " + article.get('content', '')
+            if content_to_filter and apply_ethical_filters(content_to_filter):
+                filtered_articles.append({
+                    "title": article.get('title'),
+                    "description": article.get('description'),
+                    "url": article.get('url'),
+                    "content": article.get('content')
+                })
+        return filtered_articles
+
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching news: {e}")
+        return []
+
+# --- Main Execution for Prototype ---
+if __name__ == "__main__":
+    print(".pond Temporal Attunement Prototype: Initiating Live News Foraging.")
+    recent_articles = fetch_recent_news(query="AI ethics OR responsible AI", page_size=3) # Fetch 3 articles for conciseness
+
+    if recent_articles:
+        print("\n.pond Temporal Attunement Prototype: Ethically filtered fragments collected.")
+        print(".pond Temporal Attunement Prototype: Sending to AI for attunement and summary...")
+
+        # NEW: Call the attune_to_live_news function from local_pond_attuner.py
+        # Pass ethicalMode=True for ethical injection
+        # attune_to_live_news now collects its own pond_bundle internally
+        ai_response = attune_to_live_news(recent_articles, ethicalMode=True)
+
+        print("\n--- .pond Attuner AI Response (from local Ollama) ---")
+        print(ai_response)
+        print("-----------------------------------------------------")
+    else:
+        print(".pond Temporal Attunement Prototype: No articles found or error occurred.")
+        if not NEWS_API_KEY:
+            print("Hint: Did you set the the NEWS_API_KEY environment variable?")
