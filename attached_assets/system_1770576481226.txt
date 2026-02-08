@@ -1,0 +1,4 @@
+2026-02-08T16:07:06.4810000Z Evaluating push-updater-images.if
+2026-02-08T16:07:06.4810000Z Evaluating: (success() && (startsWith(needs.approval.outputs.decision, 'APPROVED:OPEN')))
+2026-02-08T16:07:06.4810000Z Expanded: (false && startsWith(needs.approval.outputs.decision, 'APPROVED:OPEN'))
+2026-02-08T16:07:06.4810000Z Result: false
