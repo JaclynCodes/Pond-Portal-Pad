@@ -5,6 +5,7 @@ import { insertTaskSchema, insertFileSchema, insertEventSchema, insertGoalSchema
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+// @ts-ignore
 import { JewelPersonality } from "./jewel/jewel.js";
 
 // Initialize Jewel personality for intelligent pond responses

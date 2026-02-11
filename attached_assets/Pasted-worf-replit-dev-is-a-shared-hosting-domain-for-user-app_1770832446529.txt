@@ -1,0 +1,40 @@
+worf.replit.dev is a shared hosting domain for user apps on Replit; it is reasonably secure as an infrastructure provider, but it is not inherently “safe” content-wise and should be treated as untrusted when doing security testing. It is suitable as a target for certain kinds of web security testing on your own apps, but you must assume other users’ apps on that domain can be malicious or poorly secured.[1][2][3][4]
+
+### What worf.replit.dev is
+
+- Replit provides built-in hosting so projects can be deployed to the web under `.replit.dev` subdomains, including worf-style temporary hosts.[4][1]
+- These apps run user-controlled code, often created quickly or with AI assistance, and are not reviewed for security by Replit.[3][1]
+
+### Security of the platform vs apps
+
+- Replit’s platform uses cloud-hosted infrastructure with WAF and other protections to shield its own services, and it advertises secure-by-default settings and SOC 2–style controls for its core product.[1][4]
+- However, Replit’s free tier is routinely probed and abused for phishing, crypto‑mining and other attacks, which is why anti‑abuse systems and external tools focus specifically on `.replit.dev` usage.[2][5]
+
+### Using it for your own security testing
+
+If you are testing your **own** Replit app hosted on worf.replit.dev:
+
+- It is fine to run application‑level tests (e.g., input validation, auth flows, basic OWASP checks) against your own deployment, as long as the tests comply with Replit’s terms and avoid attacking the underlying infrastructure.[6][4]
+- Pay particular attention to common Replit-specific risks: exposed secrets in frontend bundles, misconfigured environment variables, missing auth checks, and insecure third‑party dependencies.[3][6]
+
+If you are testing **someone else’s** app or random links:
+
+- Treat every unfamiliar `.replit.dev` app as potentially malicious; there is documented abuse with phishing and suspicious redirects from such instances.[5][2]
+- Do not enter credentials or sensitive data, and only interact from a hardened, up‑to‑date browser or an isolated test environment if you are intentionally analyzing a suspicious app.[6][3]
+
+### Practical recommendations
+
+- Use worf.replit.dev as a convenient **target environment** for testing the security of apps you control, not as proof that any app hosted there is trustworthy.[3][6]
+- For active security testing, keep it limited to your own projects, stay within legal/ToS boundaries, and use standard app‑sec tools (SAST, dependency scanners, secret scanners) alongside any manual testing.[4][6]
+
+Sources
+[1] Replit: An Analysis of the AI-Powered Cloud Development ... https://www.baytechconsulting.com/blog/replit-an-analysis-of-the-ai-powered-cloud-development-platform
+[2] Replit Customer Story - Stytch https://stytch.com/customer-stories/replit
+[3] Replit Security Scanner — Find Exposed Secrets https://vibeappscanner.com/replit-security
+[4] Product - Security https://replit.com/products/security
+[5] spam/phising on Replit site https://www.reddit.com/r/replit/comments/1kx12ed/spamphising_on_replit_site/
+[6] How to Run a 5-Minute Security Audit on Your Replit App (2026) https://rafter.so/blog/replit-security-audit
+[7] How Replit is Protecting You From the "Shai-Hulud" Worm https://blog.replit.com/npm-supply-chain-attack
+[8] Replit in 60 seconds https://www.youtube.com/watch?v=TiHq41h3nDo
+[9] Getting Started with Replit https://www.youtube.com/watch?v=St95nPOwsa8
+[10] Reporting Abuse on Replit https://docs.replit.com/legal-and-security-info/abuse-report
