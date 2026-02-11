@@ -1,0 +1,509 @@
+﻿2025-11-16T23:21:03.5057632Z Current runner version: '2.329.0'
+2025-11-16T23:21:03.5081015Z ##[group]Runner Image Provisioner
+2025-11-16T23:21:03.5081768Z Hosted Compute Agent
+2025-11-16T23:21:03.5082335Z Version: 20251016.436
+2025-11-16T23:21:03.5083036Z Commit: 8ab8ac8bfd662a3739dab9fe09456aba92132568
+2025-11-16T23:21:03.5083655Z Build Date: 2025-10-15T20:44:12Z
+2025-11-16T23:21:03.5084204Z ##[endgroup]
+2025-11-16T23:21:03.5084688Z ##[group]Operating System
+2025-11-16T23:21:03.5085155Z Ubuntu
+2025-11-16T23:21:03.5085583Z 24.04.3
+2025-11-16T23:21:03.5086006Z LTS
+2025-11-16T23:21:03.5086402Z ##[endgroup]
+2025-11-16T23:21:03.5086857Z ##[group]Runner Image
+2025-11-16T23:21:03.5087348Z Image: ubuntu-24.04
+2025-11-16T23:21:03.5087804Z Version: 20251112.124.1
+2025-11-16T23:21:03.5088753Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20251112.124/images/ubuntu/Ubuntu2404-Readme.md
+2025-11-16T23:21:03.5090136Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20251112.124
+2025-11-16T23:21:03.5091051Z ##[endgroup]
+2025-11-16T23:21:03.5093298Z ##[group]GITHUB_TOKEN Permissions
+2025-11-16T23:21:03.5095261Z Actions: read
+2025-11-16T23:21:03.5095761Z ArtifactMetadata: read
+2025-11-16T23:21:03.5096219Z Attestations: read
+2025-11-16T23:21:03.5096790Z Checks: read
+2025-11-16T23:21:03.5097240Z Contents: read
+2025-11-16T23:21:03.5097724Z Deployments: read
+2025-11-16T23:21:03.5098168Z Discussions: read
+2025-11-16T23:21:03.5098656Z Issues: read
+2025-11-16T23:21:03.5099142Z Metadata: read
+2025-11-16T23:21:03.5099577Z Models: read
+2025-11-16T23:21:03.5100032Z Packages: read
+2025-11-16T23:21:03.5100494Z Pages: read
+2025-11-16T23:21:03.5100928Z PullRequests: read
+2025-11-16T23:21:03.5101421Z RepositoryProjects: read
+2025-11-16T23:21:03.5102029Z SecurityEvents: read
+2025-11-16T23:21:03.5102515Z Statuses: read
+2025-11-16T23:21:03.5103161Z ##[endgroup]
+2025-11-16T23:21:03.5105587Z Secret source: None
+2025-11-16T23:21:03.5106388Z Prepare workflow directory
+2025-11-16T23:21:03.5412453Z Prepare all required actions
+2025-11-16T23:21:03.5451049Z Getting action download info
+2025-11-16T23:21:03.9217476Z Download action repository 'github/dependabot-action@main' (SHA:7f781510bcff506b750f4ce41ab683fb3743e656)
+2025-11-16T23:21:05.0009048Z Complete job name: Dependabot
+2025-11-16T23:21:05.0590480Z ##[group]Run mkdir -p  ./dependabot-job-1153473151-1763335257
+2025-11-16T23:21:05.0591637Z [36;1mmkdir -p  ./dependabot-job-1153473151-1763335257[0m
+2025-11-16T23:21:05.0615692Z shell: /usr/bin/bash -e {0}
+2025-11-16T23:21:05.0616776Z ##[endgroup]
+2025-11-16T23:21:05.0887510Z ##[group]Run github/dependabot-action@main
+2025-11-16T23:21:05.0888293Z env:
+2025-11-16T23:21:05.0888885Z   DEPENDABOT_DISABLE_CLEANUP: 1
+2025-11-16T23:21:05.0889569Z   DEPENDABOT_ENABLE_CONNECTIVITY_CHECK: 0
+2025-11-16T23:21:05.0890517Z   GITHUB_TOKEN: ***
+2025-11-16T23:21:05.0891547Z   GITHUB_DEPENDABOT_JOB_TOKEN: ***
+2025-11-16T23:21:05.0892591Z   GITHUB_DEPENDABOT_CRED_TOKEN: ***
+2025-11-16T23:21:05.0893353Z   GITHUB_REGISTRIES_PROXY: 
+2025-11-16T23:21:05.0894034Z ##[endgroup]
+2025-11-16T23:21:05.2802779Z 🤖 ~ starting update ~
+2025-11-16T23:21:05.2821729Z Fetching job details
+2025-11-16T23:21:05.8833824Z 🤖 ~ Failed to parse GITHUB_REGISTRIES_PROXY environment variable ~
+2025-11-16T23:21:05.8839530Z ##[group]Pulling updater images
+2025-11-16T23:21:05.8893801Z Pulling image ghcr.io/dependabot/dependabot-updater-npm:e2126b1ab7d8ada068d357915e4a90b2499101d0 (attempt 1)...
+2025-11-16T23:21:06.1193598Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2025-11-16T23:21:29.1897715Z Pulled image ghcr.io/dependabot/dependabot-updater-npm:e2126b1ab7d8ada068d357915e4a90b2499101d0
+2025-11-16T23:21:29.1910561Z Pulling image ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy:v2.0.20251113195050@sha256:617ff0562ba63ab27eef421637d04581cc0b0659d996200bf31b11a0855ae0a5 (attempt 1)...
+2025-11-16T23:21:29.3996242Z Successfully sent metric (dependabot.action.ghcr_image_pull) to remote API endpoint
+2025-11-16T23:21:30.4188115Z Pulled image ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy:v2.0.20251113195050@sha256:617ff0562ba63ab27eef421637d04581cc0b0659d996200bf31b11a0855ae0a5
+2025-11-16T23:21:30.4190093Z ##[endgroup]
+2025-11-16T23:21:30.4190554Z Starting update process
+2025-11-16T23:21:30.6318254Z Created proxy container: 1883434cdf6d2dfbdfee67f803dfe3fda3d6eeb49ed4884bc3fddf484fead5b0
+2025-11-16T23:21:30.8216508Z Created container: 7f84e95a2a3cd0a93edff60976f45114501f0cda82059cd4e875b24619c56bee
+2025-11-16T23:21:30.8889158Z   proxy | 2025/11/16 23:21:30 proxy starting, commit: 59058f8ca7e52b0180f4e8302a3fe34c28f9bae4
+2025-11-16T23:21:30.8902327Z   proxy | 2025/11/16 23:21:30 Listening (:1080)
+2025-11-16T23:21:30.9163219Z Started container 7f84e95a2a3cd0a93edff60976f45114501f0cda82059cd4e875b24619c56bee
+2025-11-16T23:21:30.9516006Z updater | Updating certificates in /etc/ssl/certs...
+2025-11-16T23:21:31.4836720Z updater | rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2025-11-16T23:21:31.4883146Z updater | 1 added, 0 removed; done.
+2025-11-16T23:21:31.4883889Z Running hooks in /etc/ca-certificates/update.d...
+2025-11-16T23:21:31.4890721Z updater | done.
+2025-11-16T23:21:31.7672609Z updater | fetch_files command is no longer used directly
+2025-11-16T23:21:33.3329334Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Starting job processing
+2025-11-16T23:21:33.3341130Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Job definition: {"job":{"command":"recreate","allowed-updates":[{"dependency-type":"direct","update-type":"all"}],"commit-message-options":{"prefix":null,"prefix-development":null,"include-scope":null},"credentials-metadata":[{"type":"git_source","host":"github.com"}],"debug":null,"dependencies":["js-yaml"],"dependency-groups":[],"dependency-group-to-refresh":null,"existing-pull-requests":[{"pr-number":1,"dependencies":[{"dependency-name":"js-yaml","dependency-version":"4.1.1","directory":"/script/sync-ghes"}]}],"existing-group-pull-requests":[],"experiments":{"record-ecosystem-versions":true,"record-update-job-unknown-error":true,"proxy-cached":true,"dependency-change-validation":true,"enable-file-parser-python-local":true,"npm-fallback-version-above-v6":true,"enable-record-ecosystem-meta":true,"enable-corepack-for-npm-and-yarn":true,"enable-shared-helpers-command-timeout":true,"enable-dependabot-setting-up-cronjob":true,"enable-engine-version-detection":true,"avoid-duplicate-updates-package-json":true,"allow-refresh-for-existing-pr-dependencies":true,"allow-refresh-group-with-all-dependencies":true,"exclude-local-composer-packages":true,"enable-enhanced-error-details-for-updater":true,"gradle-lockfile-updater":true,"enable-exclude-paths-subdirectory-manifest-files":true,"group-membership-enforcement":true,"deprecate-close-command":true,"deprecate-reopen-command":true,"deprecate-merge-command":true,"deprecate-cancel-merge-command":true,"deprecate-squash-merge-command":true},"ignore-conditions":[],"lockfile-only":false,"max-updater-run-time":2700,"package-manager":"npm_and_yarn","proxy-log-response-body-on-auth-failure":true,"requirements-update-strategy":null,"reject-external-code":false,"security-advisories":[{"dependency-name":"js-yaml","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 4.1.1"]},{"dependency-name":"js-yaml","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 3.13.0"]},{"dependency-name":"js-yaml","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 3.13.1"]},{"dependency-name":"js-yaml","patched-versions":[],"unaffected-versions":[],"affected-versions":["< 2.0.5"]}],"security-updates-only":true,"source":{"provider":"github","repo":"JaclynCodes/starter-workflows","branch":null,"api-endpoint":"https://api.github.com/","hostname":"github.com","directories":["/script/sync-ghes"]},"updating-a-pull-request":true,"update-subdependencies":false,"vendor-dependencies":false,"enable-beta-ecosystems":false,"repo-private":false,"multi-ecosystem-update":false,"exclude-paths":[]}}
+2025-11-16T23:21:33.3401382Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1096 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/git.store' {}
+2025-11-16T23:21:33.3432776Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1096 completed with status: pid 1096 exit 0
+2025-11-16T23:21:33.3434730Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3440207Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1104 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:33.3465989Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1104 completed with status: pid 1104 exit 0
+2025-11-16T23:21:33.3466705Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3470840Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1111 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:33.3501765Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1111 completed with status: pid 1111 exit 0
+2025-11-16T23:21:33.3502436Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3509223Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1118 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:33.3536834Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1118 completed with status: pid 1118 exit 0
+2025-11-16T23:21:33.3537786Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3544629Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1125 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:33.3567320Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1125 completed with status: pid 1125 exit 0
+2025-11-16T23:21:33.3567900Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3574660Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1132 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:33.3600939Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1132 completed with status: pid 1132 exit 0
+2025-11-16T23:21:33.3601790Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3605432Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1139 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:33.3630660Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1139 completed with status: pid 1139 exit 0
+2025-11-16T23:21:33.3631590Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3789519Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1146 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:33.3790683Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1146 completed with status: pid 1146 exit 0
+2025-11-16T23:21:33.3791234Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.02 seconds
+2025-11-16T23:21:33.3795186Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1153 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:33.3822999Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1153 completed with status: pid 1153 exit 0
+2025-11-16T23:21:33.3823761Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3827781Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1160 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:33.3854776Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1160 completed with status: pid 1160 exit 0
+2025-11-16T23:21:33.3855296Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3862333Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1167 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:33.3891440Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Process PID: 1167 completed with status: pid 1167 exit 0
+2025-11-16T23:21:33.3892294Z 2025/11/16 23:21:33 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:33.3900743Z updater | 2025/11/16 23:21:33 INFO <job_1153473151> Started process PID: 1174 with command: {} git clone --no-tags --depth 1 --recurse-submodules --shallow-submodules https://github.com/JaclynCodes/starter-workflows /home/dependabot/dependabot-updater/repo {}
+2025-11-16T23:21:33.5427759Z   proxy | 2025/11/16 23:21:33 [002] GET https://github.com:443/JaclynCodes/starter-workflows/info/refs?service=git-upload-pack
+2025-11-16T23:21:33.5428983Z   proxy | 2025/11/16 23:21:33 [002] * authenticating git server request (host: github.com)
+2025-11-16T23:21:33.7511839Z   proxy | 2025/11/16 23:21:33 [002] 200 https://github.com:443/JaclynCodes/starter-workflows/info/refs?service=git-upload-pack
+2025-11-16T23:21:33.7912779Z   proxy | 2025/11/16 23:21:33 [004] POST https://github.com:443/JaclynCodes/starter-workflows/git-upload-pack
+2025-11-16T23:21:33.7913991Z 2025/11/16 23:21:33 [004] * authenticating git server request (host: github.com)
+2025-11-16T23:21:33.8780974Z   proxy | 2025/11/16 23:21:33 [004] 200 https://github.com:443/JaclynCodes/starter-workflows/git-upload-pack
+2025-11-16T23:21:33.9136714Z   proxy | 2025/11/16 23:21:33 [006] POST https://github.com:443/JaclynCodes/starter-workflows/git-upload-pack
+2025-11-16T23:21:33.9137699Z 2025/11/16 23:21:33 [006] * authenticating git server request (host: github.com)
+2025-11-16T23:21:34.0279425Z   proxy | 2025/11/16 23:21:34 [006] 200 https://github.com:443/JaclynCodes/starter-workflows/git-upload-pack
+2025-11-16T23:21:34.3501050Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1174 completed with status: pid 1174 exit 0
+2025-11-16T23:21:34.3501932Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.96 seconds
+2025-11-16T23:21:34.3509329Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1216 with command: {} git -C /home/dependabot/dependabot-updater/repo ls-files --stage {}
+2025-11-16T23:21:34.3540277Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1216 completed with status: pid 1216 exit 0
+2025-11-16T23:21:34.3541025Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3581442Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1231 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/git.store' {}
+2025-11-16T23:21:34.3614640Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1231 completed with status: pid 1231 exit 0
+2025-11-16T23:21:34.3615515Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3620232Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1239 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.3649396Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1239 completed with status: pid 1239 exit 0
+2025-11-16T23:21:34.3650109Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3654817Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1245 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.3680085Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1245 completed with status: pid 1245 exit 0
+2025-11-16T23:21:34.3680983Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3686435Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1252 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.3716493Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1252 completed with status: pid 1252 exit 0
+2025-11-16T23:21:34.3722695Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3723964Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1259 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.3746908Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1259 completed with status: pid 1259 exit 0
+2025-11-16T23:21:34.3747778Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3750781Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1266 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.3783623Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1266 completed with status: pid 1266 exit 0
+2025-11-16T23:21:34.3785833Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3791651Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1273 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.3821603Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1273 completed with status: pid 1273 exit 0
+2025-11-16T23:21:34.3822440Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3827559Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1280 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.3861089Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1280 completed with status: pid 1280 exit 0
+2025-11-16T23:21:34.3862129Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3869181Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1286 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.3899981Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1286 completed with status: pid 1286 exit 0
+2025-11-16T23:21:34.3903477Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3907061Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1293 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.3938366Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1293 completed with status: pid 1293 exit 0
+2025-11-16T23:21:34.3939220Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3944310Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1300 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.3979517Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1300 completed with status: pid 1300 exit 0
+2025-11-16T23:21:34.3984524Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.3989012Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1307 with command: {} git lfs pull --include .yarn,./yarn/cache {}
+2025-11-16T23:21:34.4267872Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1307 completed with status: pid 1307 exit 0
+2025-11-16T23:21:34.4268491Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.03 seconds
+2025-11-16T23:21:34.4302002Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1348 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/git.store' {}
+2025-11-16T23:21:34.4330725Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1348 completed with status: pid 1348 exit 0
+2025-11-16T23:21:34.4331525Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4335825Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1356 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.4360547Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1356 completed with status: pid 1356 exit 0
+2025-11-16T23:21:34.4361670Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4366343Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1363 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.4389988Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1363 completed with status: pid 1363 exit 0
+2025-11-16T23:21:34.4390761Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4395692Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1370 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.4418396Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1370 completed with status: pid 1370 exit 0
+2025-11-16T23:21:34.4419082Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4423745Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1377 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.4449861Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1377 completed with status: pid 1377 exit 0
+2025-11-16T23:21:34.4450424Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4454340Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1384 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.4486978Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1384 completed with status: pid 1384 exit 0
+2025-11-16T23:21:34.4488925Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4492156Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1391 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.4520037Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1391 completed with status: pid 1391 exit 0
+2025-11-16T23:21:34.4520885Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4524198Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1398 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.4553876Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1398 completed with status: pid 1398 exit 0
+2025-11-16T23:21:34.4554691Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4560302Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1406 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.4586816Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1406 completed with status: pid 1406 exit 0
+2025-11-16T23:21:34.4587656Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4594629Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1413 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.4619552Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1413 completed with status: pid 1413 exit 0
+2025-11-16T23:21:34.4620046Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4624131Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1420 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.4656928Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1420 completed with status: pid 1420 exit 0
+2025-11-16T23:21:34.4657718Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4666793Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1427 with command: {} git rev-parse HEAD {}
+2025-11-16T23:21:34.4690576Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1427 completed with status: pid 1427 exit 0
+2025-11-16T23:21:34.4691424Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4723139Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1442 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/git.store' {}
+2025-11-16T23:21:34.4755679Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1442 completed with status: pid 1442 exit 0
+2025-11-16T23:21:34.4756233Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4761247Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1450 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.4785209Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1450 completed with status: pid 1450 exit 0
+2025-11-16T23:21:34.4791100Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4792020Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1457 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.4819086Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1457 completed with status: pid 1457 exit 0
+2025-11-16T23:21:34.4819923Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4823675Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1464 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.4851641Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1464 completed with status: pid 1464 exit 0
+2025-11-16T23:21:34.4852774Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4856427Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1472 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.4881711Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1472 completed with status: pid 1472 exit 0
+2025-11-16T23:21:34.4882276Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4887885Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1479 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.4912306Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1479 completed with status: pid 1479 exit 0
+2025-11-16T23:21:34.4912781Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4921208Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1486 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.4942333Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1486 completed with status: pid 1486 exit 0
+2025-11-16T23:21:34.4943288Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4946873Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1493 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.4974901Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1493 completed with status: pid 1493 exit 0
+2025-11-16T23:21:34.4975753Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.4979536Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1500 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.5007709Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1500 completed with status: pid 1500 exit 0
+2025-11-16T23:21:34.5008565Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5011227Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1507 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.5039954Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1507 completed with status: pid 1507 exit 0
+2025-11-16T23:21:34.5040519Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5044178Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1514 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.5073839Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1514 completed with status: pid 1514 exit 0
+2025-11-16T23:21:34.5074339Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5078386Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1521 with command: {} git rev-parse HEAD {}
+2025-11-16T23:21:34.5107100Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1521 completed with status: pid 1521 exit 0
+2025-11-16T23:21:34.5107835Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5148840Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1536 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/git.store' {}
+2025-11-16T23:21:34.5177828Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1536 completed with status: pid 1536 exit 0
+2025-11-16T23:21:34.5178406Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5182338Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1544 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.5210676Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1544 completed with status: pid 1544 exit 0
+2025-11-16T23:21:34.5211292Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5215629Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1551 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.5243062Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1551 completed with status: pid 1551 exit 0
+2025-11-16T23:21:34.5243800Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5248983Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1558 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.5272782Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1558 completed with status: pid 1558 exit 0
+2025-11-16T23:21:34.5273727Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5279977Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1565 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.5308105Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1565 completed with status: pid 1565 exit 0
+2025-11-16T23:21:34.5308950Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5314152Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1572 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.5338700Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1572 completed with status: pid 1572 exit 0
+2025-11-16T23:21:34.5340587Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5344197Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1579 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.5371940Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1579 completed with status: pid 1579 exit 0
+2025-11-16T23:21:34.5372768Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5381247Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1586 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.5405669Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1586 completed with status: pid 1586 exit 0
+2025-11-16T23:21:34.5406501Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5410348Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1593 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.5436009Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1593 completed with status: pid 1593 exit 0
+2025-11-16T23:21:34.5436904Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5440046Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1600 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.5469956Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1600 completed with status: pid 1600 exit 0
+2025-11-16T23:21:34.5470807Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5473615Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1607 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.5503891Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1607 completed with status: pid 1607 exit 0
+2025-11-16T23:21:34.5504520Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5535414Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1622 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/git.store' {}
+2025-11-16T23:21:34.5563891Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1622 completed with status: pid 1622 exit 0
+2025-11-16T23:21:34.5564534Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5568428Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1630 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.5596396Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1630 completed with status: pid 1630 exit 0
+2025-11-16T23:21:34.5597048Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5600833Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1637 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.5629402Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1637 completed with status: pid 1637 exit 0
+2025-11-16T23:21:34.5630305Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5634111Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1644 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.5659160Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1644 completed with status: pid 1644 exit 0
+2025-11-16T23:21:34.5659882Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5664489Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1651 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.5688528Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1651 completed with status: pid 1651 exit 0
+2025-11-16T23:21:34.5689321Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5695669Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1658 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.5718056Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1658 completed with status: pid 1658 exit 0
+2025-11-16T23:21:34.5718902Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5724720Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1665 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:34.5753112Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1665 completed with status: pid 1665 exit 0
+2025-11-16T23:21:34.5753942Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5759528Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1672 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:34.5784507Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1672 completed with status: pid 1672 exit 0
+2025-11-16T23:21:34.5785170Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5788801Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1679 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:34.5816933Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1679 completed with status: pid 1679 exit 0
+2025-11-16T23:21:34.5817772Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5821141Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1686 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:34.5850805Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1686 completed with status: pid 1686 exit 0
+2025-11-16T23:21:34.5851631Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5854489Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1693 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:34.5883112Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1693 completed with status: pid 1693 exit 0
+2025-11-16T23:21:34.5883726Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:34.5888190Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1701 with command: {} git lfs pull --include .yarn,./yarn/cache {}
+2025-11-16T23:21:34.6111194Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1701 completed with status: pid 1701 exit 0
+2025-11-16T23:21:34.6111706Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.02 seconds
+2025-11-16T23:21:34.6141835Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:34.6142665Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:34.6147303Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:34.6152514Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Fetching version for package manager: npm
+2025-11-16T23:21:34.6158297Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1733 with command: {} corepack npm -v {}
+2025-11-16T23:21:34.7374166Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Process PID: 1733 completed with status: pid 1733 exit 0
+2025-11-16T23:21:34.7374838Z 2025/11/16 23:21:34 INFO <job_1153473151> Total execution time: 0.12 seconds
+2025-11-16T23:21:34.7375283Z 2025/11/16 23:21:34 INFO <job_1153473151> Installed version of npm: 11.6.2
+2025-11-16T23:21:34.7375678Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:34.7376713Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:34.7377400Z 2025/11/16 23:21:34 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:34.7378056Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:34.7378719Z 2025/11/16 23:21:34 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:34.7379383Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:34.7379852Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:34.7380331Z 2025/11/16 23:21:34 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:34.7380871Z 2025/11/16 23:21:34 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:34.7381742Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:34.7384727Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Installing "npm@8"
+2025-11-16T23:21:34.7391704Z updater | 2025/11/16 23:21:34 INFO <job_1153473151> Started process PID: 1745 with command: {} corepack install npm@8 --global --cache-only {}
+2025-11-16T23:21:34.9204499Z   proxy | 2025/11/16 23:21:34 [008] GET https://registry.npmjs.org:443/npm
+2025-11-16T23:21:35.0179192Z   proxy | 2025/11/16 23:21:35 [008] 200 https://registry.npmjs.org:443/npm
+2025-11-16T23:21:35.1082569Z   proxy | 2025/11/16 23:21:35 [010] GET https://registry.npmjs.org:443/npm/-/npm-8.19.4.tgz
+2025-11-16T23:21:35.1621573Z   proxy | 2025/11/16 23:21:35 [010] 200 https://registry.npmjs.org:443/npm/-/npm-8.19.4.tgz
+2025-11-16T23:21:35.8397061Z   proxy | 2025/11/16 23:21:35 [012] GET https://registry.npmjs.org:443/npm/8.19.4
+2025-11-16T23:21:35.9066406Z   proxy | 2025/11/16 23:21:35 [012] 200 https://registry.npmjs.org:443/npm/8.19.4
+2025-11-16T23:21:35.9259369Z updater | 2025/11/16 23:21:35 INFO <job_1153473151> Process PID: 1745 completed with status: pid 1745 exit 0
+2025-11-16T23:21:35.9260313Z 2025/11/16 23:21:35 INFO <job_1153473151> Total execution time: 1.19 seconds
+2025-11-16T23:21:35.9260859Z updater | 2025/11/16 23:21:35 INFO <job_1153473151> npm@8 successfully installed.
+2025-11-16T23:21:35.9261709Z 2025/11/16 23:21:35 INFO <job_1153473151> Activating currently installed version of npm: 8
+2025-11-16T23:21:35.9266637Z updater | 2025/11/16 23:21:35 INFO <job_1153473151> Started process PID: 1757 with command: {} corepack prepare npm@8 --activate {}
+2025-11-16T23:21:35.9893861Z updater | 2025/11/16 23:21:35 INFO <job_1153473151> Process PID: 1757 completed with status: pid 1757 exit 0
+2025-11-16T23:21:35.9894626Z 2025/11/16 23:21:35 INFO <job_1153473151> Total execution time: 0.06 seconds
+2025-11-16T23:21:35.9899008Z updater | 2025/11/16 23:21:35 INFO <job_1153473151> Fetching version for package manager: npm
+2025-11-16T23:21:35.9899765Z updater | 2025/11/16 23:21:35 INFO <job_1153473151> Started process PID: 1769 with command: {} corepack npm -v {}
+2025-11-16T23:21:36.2247021Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Process PID: 1769 completed with status: pid 1769 exit 0
+2025-11-16T23:21:36.2248077Z 2025/11/16 23:21:36 INFO <job_1153473151> Total execution time: 0.24 seconds
+2025-11-16T23:21:36.2248732Z 2025/11/16 23:21:36 INFO <job_1153473151> Installed version of npm: 8.19.4
+2025-11-16T23:21:36.2256409Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2258464Z 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2259510Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2260582Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2261363Z 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2262202Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2263746Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2267828Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2268881Z 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2269623Z 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2270333Z 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2271073Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2271652Z 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2272218Z 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2273515Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2274643Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2276738Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2277447Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2278123Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2278791Z 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2279455Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2280456Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2281144Z 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2281810Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2293443Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2294558Z 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2296301Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2296989Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2297649Z 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2298287Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2298949Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2299639Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2300367Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2300855Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2301260Z 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2301637Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2302016Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2302414Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2304406Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2305283Z 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2305997Z 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2306759Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.2307448Z 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.2308402Z 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.2309073Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.2309755Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 11.6.2
+2025-11-16T23:21:36.2310418Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.2311132Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.3009487Z   proxy | 2025/11/16 23:21:36 [014] POST /update_jobs/1153473151/record_ecosystem_versions
+2025-11-16T23:21:36.5115181Z   proxy | 2025/11/16 23:21:36 [014] 204 /update_jobs/1153473151/record_ecosystem_versions
+2025-11-16T23:21:36.5123910Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Base commit SHA: 1aa0532c892e39997783f2b395a5ff63bfb5c234
+2025-11-16T23:21:36.5124716Z 2025/11/16 23:21:36 INFO <job_1153473151> Finished job processing
+2025-11-16T23:21:36.5134265Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Starting job processing
+2025-11-16T23:21:36.5152737Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Detected package manager: npm
+2025-11-16T23:21:36.5153509Z 2025/11/16 23:21:36 INFO <job_1153473151> Resolving package manager for: npm
+2025-11-16T23:21:36.5154256Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Guessed version info "npm" : "8"
+2025-11-16T23:21:36.5156022Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Fetching version for package manager: npm
+2025-11-16T23:21:36.5161860Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Started process PID: 1782 with command: {} corepack npm -v {}
+2025-11-16T23:21:36.7409281Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Process PID: 1782 completed with status: pid 1782 exit 0
+2025-11-16T23:21:36.7410152Z 2025/11/16 23:21:36 INFO <job_1153473151> Total execution time: 0.22 seconds
+2025-11-16T23:21:36.7410805Z 2025/11/16 23:21:36 INFO <job_1153473151> Installed version of npm: 8.19.4
+2025-11-16T23:21:36.7411331Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Installed version for npm: 8.19.4
+2025-11-16T23:21:36.7411846Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for npm
+2025-11-16T23:21:36.7412518Z 2025/11/16 23:21:36 INFO <job_1153473151> No version requirement found for npm
+2025-11-16T23:21:36.7413292Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Running node command: node -v
+2025-11-16T23:21:36.7419413Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Started process PID: 1794 with command: {} node -v {}
+2025-11-16T23:21:36.7452690Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Process PID: 1794 completed with status: pid 1794 exit 0
+2025-11-16T23:21:36.7453635Z 2025/11/16 23:21:36 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:36.7454379Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Command executed successfully: node -v
+2025-11-16T23:21:36.7455215Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Processing engine constraints for node
+2025-11-16T23:21:36.7584732Z   proxy | 2025/11/16 23:21:36 [017] POST /update_jobs/1153473151/update_dependency_list
+2025-11-16T23:21:36.8674636Z   proxy | 2025/11/16 23:21:36 [017] 204 /update_jobs/1153473151/update_dependency_list
+2025-11-16T23:21:36.9139232Z   proxy | 2025/11/16 23:21:36 [019] POST /update_jobs/1153473151/increment_metric
+2025-11-16T23:21:36.9940429Z   proxy | 2025/11/16 23:21:36 [019] 204 /update_jobs/1153473151/increment_metric
+2025-11-16T23:21:36.9950285Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Starting update job for JaclynCodes/starter-workflows
+2025-11-16T23:21:36.9951443Z 2025/11/16 23:21:36 INFO <job_1153473151> Checking and updating security pull requests...
+2025-11-16T23:21:36.9976340Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Security advisory dependency: js-yaml
+2025-11-16T23:21:36.9976994Z First dependency in list: js-yaml
+2025-11-16T23:21:36.9984749Z updater | 2025/11/16 23:21:36 INFO <job_1153473151> Checking if js-yaml 3.13.1 needs updating
+2025-11-16T23:21:37.0898837Z   proxy | 2025/11/16 23:21:37 [021] GET https://registry.npmjs.org/js-yaml
+2025-11-16T23:21:37.1329465Z   proxy | 2025/11/16 23:21:37 [021] 200 https://registry.npmjs.org/js-yaml
+2025-11-16T23:21:37.2529436Z   proxy | 2025/11/16 23:21:37 [025] HEAD https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.1.tgz
+2025-11-16T23:21:37.2980383Z   proxy | 2025/11/16 23:21:37 [025] 200 https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.1.tgz
+2025-11-16T23:21:37.3259596Z updater | 2025/11/16 23:21:37 INFO <job_1153473151> Latest version is 4.1.1
+2025-11-16T23:21:37.3273959Z updater | 2025/11/16 23:21:37 INFO <job_1153473151> VulnerabilityAuditor: starting audit
+2025-11-16T23:21:37.3299352Z updater | 2025/11/16 23:21:37 INFO <job_1153473151> Started process PID: 1800 with command: node /opt/npm_and_yarn/run.js
+2025-11-16T23:21:37.7647622Z   proxy | 2025/11/16 23:21:37 [027] GET https://registry.npmjs.org:443/js-yaml
+2025-11-16T23:21:37.8052081Z   proxy | 2025/11/16 23:21:37 [027] 200 https://registry.npmjs.org:443/js-yaml
+2025-11-16T23:21:37.8936303Z   proxy | 2025/11/16 23:21:37 [029] GET https://registry.npmjs.org:443/js-yaml
+2025-11-16T23:21:37.9372575Z   proxy | 2025/11/16 23:21:37 [029] 200 https://registry.npmjs.org:443/js-yaml
+2025-11-16T23:21:37.9566156Z   proxy | 2025/11/16 23:21:37 [031] GET https://registry.npmjs.org:443/argparse
+2025-11-16T23:21:38.0084054Z   proxy | 2025/11/16 23:21:38 [031] 200 https://registry.npmjs.org:443/argparse
+2025-11-16T23:21:38.0335774Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1800 completed with status: pid 1800 exit 0
+2025-11-16T23:21:38.0337575Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.7 seconds
+2025-11-16T23:21:38.0352353Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> VulnerabilityAuditor: audit result viable
+2025-11-16T23:21:38.0431748Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Requirements to unlock own
+2025-11-16T23:21:38.0433575Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Requirements update strategy bump_versions
+2025-11-16T23:21:38.0509655Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Updating js-yaml from 3.13.1 to 4.1.1
+2025-11-16T23:21:38.0746876Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1832 with command: {} git config --global credential.helper '!/home/dependabot/common/lib/dependabot/../../bin/git-credential-store-immutable --file /home/dependabot/dependabot-updater/tmp/20251116-1084-8s48ri/dependabot_20251116-1084-q34qx7/git.store' {}
+2025-11-16T23:21:38.0787960Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1832 completed with status: pid 1832 exit 0
+2025-11-16T23:21:38.0795077Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.0801131Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1840 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:38.0824807Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1840 completed with status: pid 1840 exit 0
+2025-11-16T23:21:38.0826392Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.0841514Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1847 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:38.0856264Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1847 completed with status: pid 1847 exit 0
+2025-11-16T23:21:38.0857092Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.0864602Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1854 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:38.0889029Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1854 completed with status: pid 1854 exit 0
+2025-11-16T23:21:38.0890182Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.0899430Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1861 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:38.0930637Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1861 completed with status: pid 1861 exit 0
+2025-11-16T23:21:38.0931654Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.0937975Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1868 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:38.0966140Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1868 completed with status: pid 1868 exit 0
+2025-11-16T23:21:38.0970707Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.0974197Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1875 with command: {} git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/ {}
+2025-11-16T23:21:38.1006929Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1875 completed with status: pid 1875 exit 0
+2025-11-16T23:21:38.1007911Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.1009264Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1882 with command: {} git config --global --add url.https://github.com/.insteadOf ssh://git@github.com: {}
+2025-11-16T23:21:38.1041733Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1882 completed with status: pid 1882 exit 0
+2025-11-16T23:21:38.1042703Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.1047175Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1889 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com: {}
+2025-11-16T23:21:38.1076302Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1889 completed with status: pid 1889 exit 0
+2025-11-16T23:21:38.1077424Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.1082300Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1896 with command: {} git config --global --add url.https://github.com/.insteadOf git@github.com/ {}
+2025-11-16T23:21:38.1115676Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1896 completed with status: pid 1896 exit 0
+2025-11-16T23:21:38.1116640Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.1120256Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1903 with command: {} git config --global --add url.https://github.com/.insteadOf git://github.com/ {}
+2025-11-16T23:21:38.1151098Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1903 completed with status: pid 1903 exit 0
+2025-11-16T23:21:38.1153182Z 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.1158389Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1910 with command: {} corepack npm install js-yaml@4.1.1 --force --dry-run false --ignore-scripts --package-lock-only {}
+2025-11-16T23:21:38.6064796Z   proxy | 2025/11/16 23:21:38 [033] GET https://registry.npmjs.org:443/argparse
+2025-11-16T23:21:38.6624664Z   proxy | 2025/11/16 23:21:38 [033] 200 https://registry.npmjs.org:443/argparse
+2025-11-16T23:21:38.6974889Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1910 completed with status: pid 1910 exit 0
+2025-11-16T23:21:38.6976619Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.58 seconds
+2025-11-16T23:21:38.7105304Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1922 with command: {} git status --untracked-files all --porcelain v1 script/sync-ghes {}
+2025-11-16T23:21:38.7356011Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1922 completed with status: pid 1922 exit 0
+2025-11-16T23:21:38.7358074Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.03 seconds
+2025-11-16T23:21:38.7366839Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1929 with command: {} git status --untracked-files all --porcelain v1 script/sync-ghes/.yarn/cache {}
+2025-11-16T23:21:38.7410723Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1929 completed with status: pid 1929 exit 0
+2025-11-16T23:21:38.7411726Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.01 seconds
+2025-11-16T23:21:38.7417613Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Started process PID: 1936 with command: {} git status --untracked-files all --porcelain v1 script/sync-ghes/.yarn/install-state.gz {}
+2025-11-16T23:21:38.7461373Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Process PID: 1936 completed with status: pid 1936 exit 0
+2025-11-16T23:21:38.7463678Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Total execution time: 0.0 seconds
+2025-11-16T23:21:38.7466778Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Job Dependencies (current): ["js-yaml"], Changed Dependencies (new): ["js-yaml"]
+2025-11-16T23:21:38.7473657Z updater | 2025/11/16 23:21:38 INFO <job_1153473151> Submitting js-yaml pull request for update
+2025-11-16T23:21:38.7538600Z   proxy | 2025/11/16 23:21:38 [035] POST /update_jobs/1153473151/update_pull_request
+2025-11-16T23:21:38.9945755Z   proxy | 2025/11/16 23:21:38 [035] 204 /update_jobs/1153473151/update_pull_request
+2025-11-16T23:21:39.0419014Z   proxy | 2025/11/16 23:21:39 [037] POST /update_jobs/1153473151/record_ecosystem_meta
+2025-11-16T23:21:39.1252013Z   proxy | 2025/11/16 23:21:39 [037] 204 /update_jobs/1153473151/record_ecosystem_meta
+2025-11-16T23:21:39.1718928Z   proxy | 2025/11/16 23:21:39 [039] PATCH /update_jobs/1153473151/mark_as_processed
+2025-11-16T23:21:39.2923140Z   proxy | 2025/11/16 23:21:39 [039] 204 /update_jobs/1153473151/mark_as_processed
+2025-11-16T23:21:39.2931327Z updater | 2025/11/16 23:21:39 INFO <job_1153473151> Finished job processing
+2025-11-16T23:21:39.2940975Z updater | 2025/11/16 23:21:39 INFO Results:
+2025-11-16T23:21:39.2941459Z +--------------------------------------------+
+2025-11-16T23:21:39.2941924Z |    Changes to Dependabot Pull Requests     |
+2025-11-16T23:21:39.2942394Z +---------+----------------------------------+
+2025-11-16T23:21:39.2942991Z | updated | js-yaml ( from 3.13.1 to 4.1.1 ) |
+2025-11-16T23:21:39.2943250Z +---------+----------------------------------+
+2025-11-16T23:21:39.4918440Z Cleaned up container 7f84e95a2a3cd0a93edff60976f45114501f0cda82059cd4e875b24619c56bee
+2025-11-16T23:21:39.5009532Z   proxy | 2025/11/16 23:21:39 0/18 calls cached (0%)
+2025-11-16T23:21:39.5010195Z 2025/11/16 23:21:39 Posting metrics to remote API endpoint
+2025-11-16T23:21:39.6981148Z 🤖 ~ finished ~
+2025-11-16T23:21:39.7095382Z Post job cleanup.
+2025-11-16T23:21:39.8627549Z Cleaning up orphan processes

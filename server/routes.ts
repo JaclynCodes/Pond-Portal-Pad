@@ -363,21 +363,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
               jouleValue: 1
             });
             console.log("Pond response saved successfully");
-          } catch (error) {
-            console.error("Failed to generate pond response:", error);
-            console.error("Error details:", error.stack);
-            // Fallback response
-            await storage.createMessage({
-              content: "The pond reflects your words with gentle understanding. I'm here to help tend your digital garden.",
-              sender: "pond",
-              timestamp: new Date().toISOString(),
-              messageType: "chat",
-              context: "fallback_response",
-              jouleValue: 1
-            });
+        } catch (err: unknown) {
+          console.error("Failed to generate pond response:", err);
+          if (err instanceof Error) {
+            console.error("Error details:", err.stack);
           }
-        }, 1500);
-      }
+          // Fallback response
+          await storage.createMessage({
+            content: "The pond reflects your words with gentle understanding. I'm here to help tend your digital garden.",
+            sender: "pond",
+            timestamp: new Date().toISOString(),
+            messageType: "chat",
+            context: "fallback_response",
+            jouleValue: 1
+          });
+        }
+      }, 1500);
+    }
       
       res.json(message);
     } catch (error) {

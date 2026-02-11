@@ -1,0 +1,196 @@
+﻿2025-11-18T06:17:57.9944754Z Current runner version: '2.329.0'
+2025-11-18T06:17:57.9971679Z ##[group]Runner Image Provisioner
+2025-11-18T06:17:57.9972408Z Hosted Compute Agent
+2025-11-18T06:17:57.9972931Z Version: 20251016.436
+2025-11-18T06:17:57.9973484Z Commit: 8ab8ac8bfd662a3739dab9fe09456aba92132568
+2025-11-18T06:17:57.9974400Z Build Date: 2025-10-15T20:44:12Z
+2025-11-18T06:17:57.9974943Z ##[endgroup]
+2025-11-18T06:17:57.9975466Z ##[group]Operating System
+2025-11-18T06:17:57.9975979Z Microsoft Windows Server 2025
+2025-11-18T06:17:57.9976510Z 10.0.26100
+2025-11-18T06:17:57.9976998Z Datacenter
+2025-11-18T06:17:57.9977402Z ##[endgroup]
+2025-11-18T06:17:57.9977836Z ##[group]Runner Image
+2025-11-18T06:17:57.9978313Z Image: windows-2025
+2025-11-18T06:17:57.9979035Z Version: 20251102.77.1
+2025-11-18T06:17:57.9980018Z Included Software: https://github.com/actions/runner-images/blob/win25/20251102.77/images/windows/Windows2025-Readme.md
+2025-11-18T06:17:57.9981829Z Image Release: https://github.com/actions/runner-images/releases/tag/win25%2F20251102.77
+2025-11-18T06:17:57.9982783Z ##[endgroup]
+2025-11-18T06:17:57.9983745Z ##[group]GITHUB_TOKEN Permissions
+2025-11-18T06:17:57.9985807Z Contents: read
+2025-11-18T06:17:57.9986339Z Metadata: read
+2025-11-18T06:17:57.9986796Z ##[endgroup]
+2025-11-18T06:17:57.9988744Z Secret source: Actions
+2025-11-18T06:17:57.9989433Z Prepare workflow directory
+2025-11-18T06:17:58.0461298Z Prepare all required actions
+2025-11-18T06:17:58.0520226Z Getting action download info
+2025-11-18T06:17:58.3193609Z Download action repository 'actions/checkout@v4' (SHA:08eba0b27e820071cde6df949e0beb9ba4906955)
+2025-11-18T06:17:58.4507933Z Download action repository 'actions/setup-go@v5' (SHA:d35c59abb061a4a6fb18e82ac0862c26744d6ab5)
+2025-11-18T06:17:59.1303925Z Complete job name: build (windows-latest)
+2025-11-18T06:17:59.2791402Z ##[group]Run actions/checkout@v4
+2025-11-18T06:17:59.2792609Z with:
+2025-11-18T06:17:59.2793022Z   repository: Symphonic-Joules/crispy-eureka
+2025-11-18T06:17:59.2793806Z   token: ***
+2025-11-18T06:17:59.2794182Z   ssh-strict: true
+2025-11-18T06:17:59.2794535Z   ssh-user: git
+2025-11-18T06:17:59.2794902Z   persist-credentials: true
+2025-11-18T06:17:59.2795299Z   clean: true
+2025-11-18T06:17:59.2795661Z   sparse-checkout-cone-mode: true
+2025-11-18T06:17:59.2796102Z   fetch-depth: 1
+2025-11-18T06:17:59.2796445Z   fetch-tags: false
+2025-11-18T06:17:59.2796807Z   show-progress: true
+2025-11-18T06:17:59.2797169Z   lfs: false
+2025-11-18T06:17:59.2797498Z   submodules: false
+2025-11-18T06:17:59.2797854Z   set-safe-directory: true
+2025-11-18T06:17:59.2798474Z ##[endgroup]
+2025-11-18T06:17:59.4514897Z Syncing repository: Symphonic-Joules/crispy-eureka
+2025-11-18T06:17:59.4517076Z ##[group]Getting Git version info
+2025-11-18T06:17:59.4517779Z Working directory is 'D:\a\crispy-eureka\crispy-eureka'
+2025-11-18T06:17:59.5585934Z [command]"C:\Program Files\Git\bin\git.exe" version
+2025-11-18T06:17:59.9762439Z git version 2.51.2.windows.1
+2025-11-18T06:17:59.9847841Z ##[endgroup]
+2025-11-18T06:17:59.9878694Z Temporarily overriding HOME='D:\a\_temp\363dc388-3131-4bfe-b14c-95366636ce8e' before making global git config changes
+2025-11-18T06:17:59.9881084Z Adding repository directory to the temporary git global config as a safe directory
+2025-11-18T06:17:59.9895655Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\crispy-eureka\crispy-eureka
+2025-11-18T06:18:00.0667388Z Deleting the contents of 'D:\a\crispy-eureka\crispy-eureka'
+2025-11-18T06:18:00.0676277Z ##[group]Initializing the repository
+2025-11-18T06:18:00.0691957Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\crispy-eureka\crispy-eureka
+2025-11-18T06:18:00.1538901Z Initialized empty Git repository in D:/a/crispy-eureka/crispy-eureka/.git/
+2025-11-18T06:18:00.1589425Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/Symphonic-Joules/crispy-eureka
+2025-11-18T06:18:00.2207784Z ##[endgroup]
+2025-11-18T06:18:00.2208598Z ##[group]Disabling automatic garbage collection
+2025-11-18T06:18:00.2217487Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2025-11-18T06:18:00.2539359Z ##[endgroup]
+2025-11-18T06:18:00.2540062Z ##[group]Setting up auth
+2025-11-18T06:18:00.2553766Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2025-11-18T06:18:00.2855655Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2025-11-18T06:18:01.7540125Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-11-18T06:18:01.7845268Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2025-11-18T06:18:02.3269607Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2025-11-18T06:18:02.3569817Z ##[endgroup]
+2025-11-18T06:18:02.3570480Z ##[group]Fetching the repository
+2025-11-18T06:18:02.3584655Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bf774f99f2bac8ae723fd0caac85368e1b1af6db:refs/remotes/origin/dependabot/github_actions/actions/stale-10
+2025-11-18T06:18:03.6906663Z From https://github.com/Symphonic-Joules/crispy-eureka
+2025-11-18T06:18:03.6908212Z  * [new ref]         bf774f99f2bac8ae723fd0caac85368e1b1af6db -> origin/dependabot/github_actions/actions/stale-10
+2025-11-18T06:18:03.7227855Z ##[endgroup]
+2025-11-18T06:18:03.7230866Z ##[group]Determining the checkout info
+2025-11-18T06:18:03.7231567Z ##[endgroup]
+2025-11-18T06:18:03.7241549Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2025-11-18T06:18:03.7688099Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2025-11-18T06:18:03.7973844Z ##[group]Checking out the ref
+2025-11-18T06:18:03.7983892Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B dependabot/github_actions/actions/stale-10 refs/remotes/origin/dependabot/github_actions/actions/stale-10
+2025-11-18T06:18:04.0252579Z branch 'dependabot/github_actions/actions/stale-10' set up to track 'origin/dependabot/github_actions/actions/stale-10'.
+2025-11-18T06:18:04.0268837Z Switched to a new branch 'dependabot/github_actions/actions/stale-10'
+2025-11-18T06:18:04.0324506Z ##[endgroup]
+2025-11-18T06:18:04.0805233Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2025-11-18T06:18:04.1073827Z bf774f99f2bac8ae723fd0caac85368e1b1af6db
+2025-11-18T06:18:04.1490359Z ##[group]Run actions/setup-go@v5
+2025-11-18T06:18:04.1490664Z with:
+2025-11-18T06:18:04.1490837Z   go-version-file: go.mod
+2025-11-18T06:18:04.1491066Z   check-latest: false
+2025-11-18T06:18:04.1491393Z   token: ***
+2025-11-18T06:18:04.1491547Z   cache: true
+2025-11-18T06:18:04.1491722Z ##[endgroup]
+2025-11-18T06:18:04.3667447Z Setup go version spec 1.23.7
+2025-11-18T06:18:04.3684250Z Attempting to download 1.23.7...
+2025-11-18T06:18:04.9132966Z matching 1.23.7...
+2025-11-18T06:18:04.9202488Z Acquiring 1.23.7 from https://github.com/actions/go-versions/releases/download/1.23.7-13667722349/go-1.23.7-win32-x64.zip
+2025-11-18T06:18:05.8689664Z Extracting Go...
+2025-11-18T06:18:05.9908681Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command "$ErrorActionPreference = 'Stop' ; try { Add-Type -AssemblyName System.IO.Compression.ZipFile } catch { } ; try { [System.IO.Compression.ZipFile]::ExtractToDirectory('D:\a\_temp\go-1.23.7-win32-x64.zip', 'D:\a\_temp\ff49b46a-1dee-4595-8dae-c143d2a10e65', $true) } catch { if (($_.Exception.GetType().FullName -eq 'System.Management.Automation.MethodException') -or ($_.Exception.GetType().FullName -eq 'System.Management.Automation.RuntimeException') ){ Expand-Archive -LiteralPath 'D:\a\_temp\go-1.23.7-win32-x64.zip' -DestinationPath 'D:\a\_temp\ff49b46a-1dee-4595-8dae-c143d2a10e65' -Force } else { throw $_ } } ;"
+2025-11-18T06:18:16.0439092Z Successfully extracted go to D:\a\_temp\ff49b46a-1dee-4595-8dae-c143d2a10e65
+2025-11-18T06:18:16.0439553Z Adding to the cache ...
+2025-11-18T06:18:26.9666411Z Created link C:\hostedtoolcache\windows\go\1.23.7\x64 => D:\hostedtoolcache\windows\go\1.23.7\x64
+2025-11-18T06:18:26.9670908Z Created link C:\hostedtoolcache\windows\go\1.23.7\x64.complete => D:\hostedtoolcache\windows\go\1.23.7\x64.complete
+2025-11-18T06:18:26.9671871Z Successfully cached go to C:\hostedtoolcache\windows\go\1.23.7\x64
+2025-11-18T06:18:26.9679742Z Added go to the path
+2025-11-18T06:18:26.9683080Z Successfully set up Go version 1.23.7
+2025-11-18T06:18:27.3836693Z [command]C:\hostedtoolcache\windows\go\1.23.7\x64\bin\go.exe env GOCACHE
+2025-11-18T06:18:27.3888903Z [command]C:\hostedtoolcache\windows\go\1.23.7\x64\bin\go.exe env GOMODCACHE
+2025-11-18T06:18:27.4229698Z C:\Users\runneradmin\AppData\Local\go-build
+2025-11-18T06:18:27.4272653Z C:\Users\runneradmin\go\pkg\mod
+2025-11-18T06:18:27.6933953Z Cache hit for: setup-go-Windows-x64-go-1.23.7-fd5d1b660675039ec081734c583a67889948d98600bc52f58ea6285adcb43490
+2025-11-18T06:18:28.7274666Z Received 67848399 of 67848399 (100.0%), 73.7 MBs/sec
+2025-11-18T06:18:28.7277705Z Cache Size: ~65 MB (67848399 B)
+2025-11-18T06:18:28.7421466Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/d68be2e8-c929-44ed-b2bd-f8fafdffcb22/cache.tzst -P -C D:/a/crispy-eureka/crispy-eureka --force-local --use-compress-program "zstd -d"
+2025-11-18T06:18:39.8136537Z Cache restored successfully
+2025-11-18T06:18:39.8191115Z Cache restored from key: setup-go-Windows-x64-go-1.23.7-fd5d1b660675039ec081734c583a67889948d98600bc52f58ea6285adcb43490
+2025-11-18T06:18:39.8210623Z go version go1.23.7 windows/amd64
+2025-11-18T06:18:39.8210823Z 
+2025-11-18T06:18:39.8211057Z ##[group]go env
+2025-11-18T06:18:40.1108488Z set GO111MODULE=
+2025-11-18T06:18:40.1108854Z set GOARCH=amd64
+2025-11-18T06:18:40.1109116Z set GOBIN=
+2025-11-18T06:18:40.1109468Z set GOCACHE=C:\Users\runneradmin\AppData\Local\go-build
+2025-11-18T06:18:40.1109809Z set GOENV=C:\Users\runneradmin\AppData\Roaming\go\env
+2025-11-18T06:18:40.1110256Z set GOEXE=.exe
+2025-11-18T06:18:40.1110423Z set GOEXPERIMENT=
+2025-11-18T06:18:40.1110592Z set GOFLAGS=
+2025-11-18T06:18:40.1110761Z set GOHOSTARCH=amd64
+2025-11-18T06:18:40.1110943Z set GOHOSTOS=windows
+2025-11-18T06:18:40.1111109Z set GOINSECURE=
+2025-11-18T06:18:40.1111308Z set GOMODCACHE=C:\Users\runneradmin\go\pkg\mod
+2025-11-18T06:18:40.1111559Z set GONOPROXY=
+2025-11-18T06:18:40.1111715Z set GONOSUMDB=
+2025-11-18T06:18:40.1114044Z set GOOS=windows
+2025-11-18T06:18:40.1114330Z set GOPATH=C:\Users\runneradmin\go
+2025-11-18T06:18:40.1114559Z set GOPRIVATE=
+2025-11-18T06:18:40.1114799Z set GOPROXY=https://proxy.golang.org,direct
+2025-11-18T06:18:40.1115107Z set GOROOT=C:\hostedtoolcache\windows\go\1.23.7\x64
+2025-11-18T06:18:40.1115380Z set GOSUMDB=sum.golang.org
+2025-11-18T06:18:40.1115561Z set GOTMPDIR=
+2025-11-18T06:18:40.1115723Z set GOTOOLCHAIN=auto
+2025-11-18T06:18:40.1116028Z set GOTOOLDIR=C:\hostedtoolcache\windows\go\1.23.7\x64\pkg\tool\windows_amd64
+2025-11-18T06:18:40.1116368Z set GOVCS=
+2025-11-18T06:18:40.1116520Z set GOVERSION=go1.23.7
+2025-11-18T06:18:40.1116688Z set GODEBUG=
+2025-11-18T06:18:40.1116839Z set GOTELEMETRY=local
+2025-11-18T06:18:40.1117128Z set GOTELEMETRYDIR=C:\Users\runneradmin\AppData\Roaming\go\telemetry
+2025-11-18T06:18:40.1117426Z set GCCGO=gccgo
+2025-11-18T06:18:40.1117580Z set GOAMD64=v1
+2025-11-18T06:18:40.1117720Z set AR=ar
+2025-11-18T06:18:40.1117860Z set CC=gcc
+2025-11-18T06:18:40.1118009Z set CXX=g++
+2025-11-18T06:18:40.1118176Z set CGO_ENABLED=1
+2025-11-18T06:18:40.1118426Z set GOMOD=D:\a\crispy-eureka\crispy-eureka\go.mod
+2025-11-18T06:18:40.1118867Z set GOWORK=
+2025-11-18T06:18:40.1119027Z set CGO_CFLAGS=-O2 -g
+2025-11-18T06:18:40.1119202Z set CGO_CPPFLAGS=
+2025-11-18T06:18:40.1119373Z set CGO_CXXFLAGS=-O2 -g
+2025-11-18T06:18:40.1119554Z set CGO_FFLAGS=-O2 -g
+2025-11-18T06:18:40.1119729Z set CGO_LDFLAGS=-O2 -g
+2025-11-18T06:18:40.1119914Z set PKG_CONFIG=pkg-config
+2025-11-18T06:18:40.1120843Z set GOGCCFLAGS=-m64 -mthreads -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=C:\Users\RUNNER~1\AppData\Local\Temp\go-build3089089011=/tmp/go-build -gno-record-gcc-switches
+2025-11-18T06:18:40.1121432Z 
+2025-11-18T06:18:40.1121735Z ##[endgroup]
+2025-11-18T06:18:40.1405531Z ##[group]Run go mod download
+2025-11-18T06:18:40.1406027Z [36;1mgo mod download[0m
+2025-11-18T06:18:40.1479907Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2025-11-18T06:18:40.1480241Z ##[endgroup]
+2025-11-18T06:18:40.7516736Z ##[group]Run script/test
+2025-11-18T06:18:40.7517048Z [36;1mscript/test[0m
+2025-11-18T06:18:40.7579371Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2025-11-18T06:18:40.7579670Z ##[endgroup]
+2025-11-18T06:18:41.2800791Z ##[group]Run go build -v ./cmd/github-mcp-server
+2025-11-18T06:18:41.2801201Z [36;1mgo build -v ./cmd/github-mcp-server[0m
+2025-11-18T06:18:41.2865826Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2025-11-18T06:18:41.2866139Z ##[endgroup]
+2025-11-18T06:18:43.1023910Z github.com/github/github-mcp-server/cmd/github-mcp-server
+2025-11-18T06:18:44.4505567Z Post job cleanup.
+2025-11-18T06:18:44.8326465Z [command]C:\hostedtoolcache\windows\go\1.23.7\x64\bin\go.exe env GOCACHE
+2025-11-18T06:18:44.8408185Z [command]C:\hostedtoolcache\windows\go\1.23.7\x64\bin\go.exe env GOMODCACHE
+2025-11-18T06:18:44.8774916Z C:\Users\runneradmin\AppData\Local\go-build
+2025-11-18T06:18:44.8807859Z C:\Users\runneradmin\go\pkg\mod
+2025-11-18T06:18:44.8821427Z Cache hit occurred on the primary key setup-go-Windows-x64-go-1.23.7-fd5d1b660675039ec081734c583a67889948d98600bc52f58ea6285adcb43490, not saving cache.
+2025-11-18T06:18:44.9075234Z Post job cleanup.
+2025-11-18T06:18:45.1382517Z [command]"C:\Program Files\Git\bin\git.exe" version
+2025-11-18T06:18:45.1674391Z git version 2.51.2.windows.1
+2025-11-18T06:18:45.1758774Z Temporarily overriding HOME='D:\a\_temp\cc2aac4f-7910-445d-b2e1-ecf0badc4741' before making global git config changes
+2025-11-18T06:18:45.1760038Z Adding repository directory to the temporary git global config as a safe directory
+2025-11-18T06:18:45.1772542Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\crispy-eureka\crispy-eureka
+2025-11-18T06:18:45.2184730Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2025-11-18T06:18:45.2537806Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2025-11-18T06:18:45.8043719Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-11-18T06:18:45.8320177Z http.https://github.com/.extraheader
+2025-11-18T06:18:45.8371264Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2025-11-18T06:18:45.8703437Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2025-11-18T06:18:46.4205031Z Cleaning up orphan processes
