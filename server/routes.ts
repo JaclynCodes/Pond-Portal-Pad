@@ -30,7 +30,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const tasks = await storage.getTasks();
       res.json(tasks);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch tasks" });
+      console.error("Error fetching tasks:", error);
+      res.status(500).json({ error: "Failed to fetch tasks", details: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -77,7 +78,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const files = await storage.getFiles();
       res.json(files);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch files" });
+      console.error("Error fetching files:", error);
+      res.status(500).json({ error: "Failed to fetch files", details: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -130,7 +132,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const events = await storage.getEvents();
       res.json(events);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch events" });
+      console.error("Error fetching events:", error);
+      res.status(500).json({ error: "Failed to fetch events", details: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -177,7 +180,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const goals = await storage.getGoals();
       res.json(goals);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch goals" });
+      console.error("Error fetching goals:", error);
+      res.status(500).json({ error: "Failed to fetch goals", details: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -224,7 +228,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const notes = await storage.getNotes();
       res.json(notes);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch notes" });
+      console.error("Error fetching notes:", error);
+      res.status(500).json({ error: "Failed to fetch notes", details: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -271,7 +276,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const messages = await storage.getMessages();
       res.json(messages);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch messages" });
+      console.error("Error fetching messages:", error);
+      res.status(500).json({ error: "Failed to fetch messages", details: error instanceof Error ? error.message : String(error) });
     }
   });
 
