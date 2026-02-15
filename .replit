@@ -7,16 +7,7 @@ externalPort = 80
 
 [[workflows.workflow]]
 name = "Run"
-mode = "sequential"
-author = 44196394
-
-[[workflows.workflow.tasks]]
-task = "packager.installForLanguage"
-args = "nodejs"
-
-[[workflows.workflow]]
-name = "Start "
-mode = "sequential"
+mode = "parallel"
 author = 44196394
 
 [[workflows.workflow.tasks]]
