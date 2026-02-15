@@ -11,5 +11,5 @@ mode = "sequential"
 author = 44196394
 
 [[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Run"
+task = "packager.installForLanguage"
+args = "nodejs"
