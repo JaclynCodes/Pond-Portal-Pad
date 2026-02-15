@@ -13,3 +13,12 @@ author = 44196394
 [[workflows.workflow.tasks]]
 task = "packager.installForLanguage"
 args = "nodejs"
+
+[[workflows.workflow]]
+name = "npm run dev "
+mode = "sequential"
+author = 44196394
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Run"
