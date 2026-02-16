@@ -4,6 +4,7 @@ localPort = 5000
 externalPort = 80
 
 [workflows]
+runButton = "Run"
 
 [[workflows.workflow]]
 name = "Run"
@@ -11,5 +12,5 @@ mode = "parallel"
 author = 44196394
 
 [[workflows.workflow.tasks]]
-task = "workflow.run"
+task = "shell.exec"
 args = "Run"
