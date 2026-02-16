@@ -13,4 +13,4 @@ author = 44196394
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "Run"
+args = "npm run dev"
